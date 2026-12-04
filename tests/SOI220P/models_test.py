@@ -5,16 +5,15 @@ These tests verify that:
 - The resulting :class:`pf.DataModel` is registered on each applicable
   component as the ``"Data"`` model and is set as the active model.
 - S-matrix data is physically consistent: reciprocity (S_ij = S_ji) holds
-  across all frequencies, and 2x2 MMI components satisfy their expected
-  structural symmetry (S_31 = S_42, S_41 = S_32).
+  across all frequencies.
 """
 
 import numpy as np
 import photonforge as pf
 import pytest
 
-from cornerstone_forge import si_220nm_passive as pdk
-from cornerstone_forge.si_220nm_passive._utils import _load_data_model
+from cornerstone_forge import SOI220P as pdk
+from cornerstone_forge.SOI220P._utils import _load_data_model
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -24,40 +23,27 @@ _2PORT_NAMES = ["P1", "P2"]
 _3PORT_NAMES = ["P1", "P2", "P3"]
 _4PORT_NAMES = ["P1", "P2", "P3", "P4"]
 
-# Components that have a matching S-parameter CSV and whose port count
-# matches the CSV port count (grating couplers are excluded because their
-# vertical_te port is attached as a fiber port named "FP...", not "P...",
-# so it isn't one of the CSV's positional P1/P2 port names).
-_COMPONENTS_WITH_DATA_MODEL = [
-    # O-band RIB
-    ("SOI220nm_1310nm_TE_RIB_2x1_MMI", _3PORT_NAMES),
-    ("SOI220nm_1310nm_TE_RIB_2x2_MMI", _4PORT_NAMES),
-    ("SOI220nm_1310nm_TE_RIB_90_Degree_Bend", _2PORT_NAMES),
-    ("SOI220nm_1310nm_TE_RIB_Waveguide_Crossing", _4PORT_NAMES),
-    # O-band STRIP
-    ("SOI220nm_1310nm_TE_STRIP_2x1_MMI", _3PORT_NAMES),
-    ("SOI220nm_1310nm_TE_STRIP_2x2_MMI", _4PORT_NAMES),
-    ("SOI220nm_1310nm_TE_STRIP_90_Degree_Bend", _2PORT_NAMES),
-    ("SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing", _4PORT_NAMES),
-    # C-band RIB
-    ("SOI220nm_1550nm_TE_RIB_2x1_MMI", _3PORT_NAMES),
-    ("SOI220nm_1550nm_TE_RIB_2x2_MMI", _4PORT_NAMES),
-    ("SOI220nm_1550nm_TE_RIB_90_Degree_Bend", _2PORT_NAMES),
-    ("SOI220nm_1550nm_TE_RIB_Waveguide_Crossing", _4PORT_NAMES),
-    # C-band STRIP
-    ("SOI220nm_1550nm_TE_STRIP_2x1_MMI", _3PORT_NAMES),
-    ("SOI220nm_1550nm_TE_STRIP_2x2_MMI", _4PORT_NAMES),
-    ("SOI220nm_1550nm_TE_STRIP_90_Degree_Bend", _2PORT_NAMES),
-    ("SOI220nm_1550nm_TE_STRIP_Waveguide_Crossing", _4PORT_NAMES),
-]
+_GC_PORT_NAMES = ["P1", "FPvertical_1"]  # CSV order: waveguide port, then fiber port
 
-_2X2_MMI_NAMES = [name for name, _ in _COMPONENTS_WITH_DATA_MODEL if "2x2_MMI" in name]
+# Components with an S-parameter CSV, with the component port names in CSV order.
+_COMPONENTS_WITH_DATA_MODEL = [
+    # O-band
+    ("SOI220_1310nm_TE_rib_90deg_bend", _2PORT_NAMES),
+    ("SOI220_1310nm_TE_strip_90deg_bend", _2PORT_NAMES),
+    ("SOI220_1310nm_TE_strip_GC", _GC_PORT_NAMES),
+    ("SOI220_1310nm_TE_strip_crossing", _4PORT_NAMES),
+    # C-band
+    ("SOI220_1550nm_TE_rib_90deg_bend", _2PORT_NAMES),
+    ("SOI220_1550nm_TE_strip_90deg_bend", _2PORT_NAMES),
+    ("SOI220_1550nm_TE_strip_GC", _GC_PORT_NAMES),
+    ("SOI220_1550nm_TE_strip_crossing", _4PORT_NAMES),
+]
 
 
 @pytest.fixture(scope="module")
 def tech() -> pf.Technology:
     """Build the PDK technology once per module and set it as default."""
-    t = pdk.si_220nm_passive_pdk()
+    t = pdk.soi220p_pdk()
     pf.config.default_technology = t
     return t
 
@@ -108,9 +94,8 @@ def test_data_model_port_keys_use_component_names(component_name, port_names):
 def test_data_model_reciprocity(component_name, port_names):
     """S_ij ≈ S_ji for all port pairs (reciprocity of passive optical device).
 
-    Uses ``atol=2e-2`` to accommodate FDTD numerical noise: symmetric devices
-    (2x2 MMI, bend, crossing) achieve exact reciprocity, while 2x1 MMI data
-    can differ by up to ~1.3% between independent port-excitation runs.
+    Uses ``atol=2e-2`` to accommodate FDTD numerical noise between independent
+    port-excitation runs.
     """
     dm = _load_data_model(component_name, port_names)
     s_arr = dm.s_array  # shape (N_params, N_freqs)
@@ -124,38 +109,6 @@ def test_data_model_reciprocity(component_name, port_names):
             f"({in_port!r}, {out_port!r}): max diff = "
             f"{np.max(np.abs(s_ij - s_ji)):.2e}"
         )
-
-
-# ---------------------------------------------------------------------------
-# 2x2 MMI structural symmetry tests
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("component_name", _2X2_MMI_NAMES)
-def test_2x2_mmi_structural_symmetry(component_name):
-    """2x2 MMI satisfies device mirror-symmetry: S_31=S_42 and S_41=S_32.
-
-    A 2x2 MMI is symmetric about the axis along its length, so the
-    transmission from port 1 to port 3 equals the transmission from port 2
-    to port 4, and similarly for the cross-coupling paths.
-    """
-    dm = _load_data_model(component_name, _4PORT_NAMES)
-    s_arr = dm.s_array
-    keys = dm.keys
-
-    # S_31: in=P1, out=P3  |  S_42: in=P2, out=P4
-    s_31 = s_arr[keys[("P1@0", "P3@0")], :]
-    s_42 = s_arr[keys[("P2@0", "P4@0")], :]
-    assert np.allclose(s_31, s_42, atol=1e-4), (
-        f"{component_name}: S_31 ≠ S_42 (max diff = {np.max(np.abs(s_31 - s_42)):.2e})"
-    )
-
-    # S_41: in=P1, out=P4  |  S_32: in=P2, out=P3
-    s_41 = s_arr[keys[("P1@0", "P4@0")], :]
-    s_32 = s_arr[keys[("P2@0", "P3@0")], :]
-    assert np.allclose(s_41, s_32, atol=1e-4), (
-        f"{component_name}: S_41 ≠ S_32 (max diff = {np.max(np.abs(s_41 - s_32)):.2e})"
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -178,3 +131,10 @@ def test_data_model_is_active(tech, name):
     assert c.active_model.__class__.__name__ == "DataModel", (
         f"{name}: active model is {c.active_model.__class__.__name__!r}, expected 'DataModel'"
     )
+
+
+@pytest.mark.parametrize("name,port_names", _COMPONENTS_WITH_DATA_MODEL)
+def test_data_model_ports_exist_on_component(tech, name, port_names):
+    """The ports referenced by the 'Data' model exist on the component."""
+    c = pdk.component(name, technology=tech)
+    assert set(port_names) <= set(c.ports), f"{name}: {port_names} not all in {list(c.ports)}"

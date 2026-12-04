@@ -1,13 +1,13 @@
-"""Tests for the cornerstone_forge.si_220nm_passive technology definition."""
+"""Tests for the cornerstone_forge.SOI220P technology definition."""
 
 import photonforge as pf
 import pytest
 from photonforge._live_viewer import pdks as live_viewer_pdks
 
-from cornerstone_forge import si_220nm_passive as pdk
-from cornerstone_forge.si_220nm_passive._layers import _connections, _layer_specs, _thicknesses
-from cornerstone_forge.si_220nm_passive._ports import _ports
-from cornerstone_forge.si_220nm_passive.technology import si_220nm_passive_pdk
+from cornerstone_forge import SOI220P as pdk
+from cornerstone_forge.SOI220P._layers import _connections, _layer_specs, _thicknesses
+from cornerstone_forge.SOI220P._ports import _ports
+from cornerstone_forge.SOI220P.technology import soi220p_pdk
 
 # ---------------------------------------------------------------------------
 # Load technology test
@@ -16,7 +16,7 @@ from cornerstone_forge.si_220nm_passive.technology import si_220nm_passive_pdk
 
 def test_load_technology():
     """Test that the technology can be loaded without errors."""
-    tech = pdk.si_220nm_passive_pdk()
+    tech = pdk.soi220p_pdk()
     pf.config.default_technology = tech
     print(
         f"Loaded technology '{tech.name}' version"
@@ -39,7 +39,7 @@ def test_technology_loaded_in_liveviewer():
 
     result = live_viewer_pdks.load(pdk_info)
     assert "error" not in result, result.get("error")
-    assert result["technology"] == si_220nm_passive_pdk().name
+    assert result["technology"] == soi220p_pdk().name
 
 
 # ---------------------------------------------------------------------------
@@ -49,7 +49,7 @@ def test_technology_loaded_in_liveviewer():
 
 def test_export(tmp_path):
     """Test that the technology can be exported and re-imported without loss of information."""
-    tech = pdk.si_220nm_passive_pdk()
+    tech = pdk.soi220p_pdk()
     tech_file = tmp_path / "tech.phf"
     pf.write_phf(tech_file, tech)
     tech_loaded = pf.load_phf(tech_file)["technologies"][0]
@@ -139,8 +139,31 @@ def test_dc_port_spec():
 
 def test_all_port_specs_present():
     """Test that all required port spec keys are present in _ports."""
-    required = {"strip_1310nm", "rib_1310nm_TE", "strip_1550nm", "rib_1550nm_TE", "dc"}
+    required = {
+        "strip_1310nm",
+        "rib_1310nm_TE",
+        "strip_1550nm",
+        "rib_1550nm_TE",
+        "strip_1550nm_MM",
+        "rib_1550nm_MM",
+        "dc",
+    }
     assert required <= set(port_specs.keys())
+
+
+@pytest.mark.parametrize(
+    ("name", "core_width", "slab_width"),
+    [("strip_1550nm_MM", 10.0, None), ("rib_1550nm_MM", 10.0, 20.0)],
+)
+def test_multimode_port_specs(name, core_width, slab_width):
+    """Test the multimode port specs used by the MM2SM tapers."""
+    spec = port_specs[name]
+    assert spec.path_profiles[0][0] == pytest.approx(core_width)
+    if slab_width is not None:
+        assert spec.path_profiles[1][0] == pytest.approx(slab_width)
+    assert spec.width > core_width
+    assert spec.num_modes == 1
+    assert spec.polarization == "TE"
 
 
 # ---------------------------------------------------------------------------
@@ -158,16 +181,16 @@ def test_layer_numbers_unique():
 
 
 def test_layer_60_removed():
-    """Test that GDS layer 60 (EBL gratings) is no longer part of the technology (issue #23)."""
+    """Test that GDS layer 60 (EBL gratings), removed from the process, is not defined."""
     assert "grating_ebl" not in _layer_specs
     assert all(tuple(spec.layer) != (60, 0) for spec in _layer_specs.values())
     assert _layer_specs["grating_duv"].layer == (6, 0)
 
 
-def test_ebeam_gratings_thickness_deprecated():
-    """Test that overriding the removed EBL grating thickness emits a deprecation warning."""
-    with pytest.warns(FutureWarning, match="ebeam_gratings_thickness"):
-        si_220nm_passive_pdk(ebeam_gratings_thickness=0.1)
+def test_packaging_layers_present():
+    """Test that the SOI220P laser and photodiode packaging layers are defined."""
+    expected = {(43, 2), (47, 2), (140, 1), (143, 1), (144, 1), (147, 1), (150, 1), (151, 1)}
+    assert expected <= {tuple(spec.layer) for spec in _layer_specs.values()}
 
 
 # ---------------------------------------------------------------------------
@@ -181,13 +204,17 @@ def test_thicknesses_keys():
         "box",
         "strip",
         "rib_slab",
-        "ebeam_gratings",
         "duv_gratings",
         "tox",
         "heater_fil",
         "contact_pad",
     }
     assert required <= set(_thicknesses.keys())
+
+
+def test_duv_grating_thickness_matches_70nm_etch():
+    """Test that DUV-etched grating regions keep 220 nm - 70 nm = 150 nm of silicon."""
+    assert _thicknesses["duv_gratings"] == pytest.approx(_thicknesses["strip"] - 0.07)
 
 
 # ---------------------------------------------------------------------------
@@ -209,40 +236,40 @@ def test_heater_contact_pad_connected():
 
 def test_technology_name():
     """Test that the technology has the expected name."""
-    tech = si_220nm_passive_pdk()
-    assert tech.name == "cornerstone-si_220nm_passive-forge"
+    tech = soi220p_pdk()
+    assert tech.name == "cornerstone-SOI220P-forge"
 
 
 def test_technology_version():
     """Test that the technology version string is set to the subpackage version."""
-    tech = si_220nm_passive_pdk()
+    tech = soi220p_pdk()
     assert tech.version == pdk.__version__
 
 
 def test_technology_has_layers():
     """Test that the technology exposes all PDK layers."""
-    tech = si_220nm_passive_pdk()
+    tech = soi220p_pdk()
     for layer_name in _layer_specs:
         assert layer_name in tech.layers, f"Layer '{layer_name}' missing from technology"
 
 
 def test_technology_has_ports():
     """Test that the technology exposes all port specs."""
-    tech = si_220nm_passive_pdk()
+    tech = soi220p_pdk()
     for port_name in port_specs:
         assert port_name in tech.ports, f"Port spec '{port_name}' missing from technology"
 
 
 def test_technology_substrate_adds_two_extrusion():
     """Test that include_substrate=True adds exactly two extrusions to the stack."""
-    tech_no_sub = si_220nm_passive_pdk(include_substrate=False)
-    tech_with_sub = si_220nm_passive_pdk(include_substrate=True)
+    tech_no_sub = soi220p_pdk(include_substrate=False)
+    tech_with_sub = soi220p_pdk(include_substrate=True)
     assert len(tech_with_sub.extrusion_specs) == len(tech_no_sub.extrusion_specs) + 2
 
 
 def test_technology_export_roundtrip(tmp_path):
     """Test that the technology survives a write/load roundtrip without data loss."""
-    tech = si_220nm_passive_pdk()
+    tech = soi220p_pdk()
     tech_file = tmp_path / "tech.phf"
     pf.write_phf(tech_file, tech)
     tech_loaded = pf.load_phf(tech_file)["technologies"][0]
@@ -252,7 +279,7 @@ def test_technology_export_roundtrip(tmp_path):
 def test_area_outside_of_layout_is_air():
     """Test that the area outside of the layout is assigned the background medium."""
     # Test that the background is air
-    tech = si_220nm_passive_pdk()
+    tech = soi220p_pdk()
     assert tech.background_medium.permittivity == 1.0
 
     # Test that a point far outside the layout is assigned the background medium

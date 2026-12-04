@@ -1,13 +1,17 @@
 project:
   type: website
   output-dir: build
-  # Render only the documentation pages: other Markdown files in the repository (e.g. tests or
-  # tool READMEs) are not part of the website.
+  # Render only the documentation pages and the published notebooks. Notebooks are listed one by
+  # one so that work-in-progress notebooks in notebooks/ are never executed by a website build.
   render:
     - index.qmd
     - docs/users/*.qmd
     - docs/developers/*.qmd
     - docs/pdks/*.qmd
+    - notebooks/SOI220P/example-design.qmd
+    - notebooks/SOI220P/sidewall_angle_montecarlo.qmd
+    - notebooks/SOI220P/optical_ports_boundery_web.qmd
+    - notebooks/SOI220P/component.py
 
 website:
   title: "Cornerstone Forge"
@@ -39,6 +43,17 @@ website:
         menu:
           - text: SOI220P
             href: docs/pdks/SOI220P.qmd
+      - text: Notebooks
+        menu:
+          - text: "**SOI220P**"
+          - text: Example design
+            href: notebooks/SOI220P/example-design.qmd
+          - text: Sidewall angle sensitivity
+            href: notebooks/SOI220P/sidewall_angle_montecarlo.qmd
+          - text: Optical port boundary optimisation
+            href: notebooks/SOI220P/optical_ports_boundery_web.qmd
+          - text: Component port review
+            href: notebooks/SOI220P/component.py
     right:
       - icon: github
         href: https://github.com/David-GERARD/cornerstone-forge
@@ -54,6 +69,6 @@ format:
     code-copy: true
 
 execute:
-  # Docs pages are executed at every build; they only run local operations (no Tidy3D
-  # simulations).
+  # Pages and notebooks are executed at every build. They only run local operations: notebook
+  # cells that submit Tidy3D simulations are gated by `run_fdtd = False`.
   freeze: false

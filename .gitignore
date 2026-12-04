@@ -9,3 +9,7 @@ dist/
 .quarto/
 notebooks/**/*.html
 notebooks/**/*_files/
+
+**/*.quarto_ipynb
+
+/.quarto/

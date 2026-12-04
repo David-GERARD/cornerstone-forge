@@ -1,4 +1,9 @@
-# SOI220P
+---
+title: "SOI220P"
+jupyter: python3
+execute:
+  warning: false
+---
 
 [PhotonForge](https://docs.flexcompute.com/projects/photonforge/en/latest/) PDK for **Cornerstone's SOI 220 nm passive process with heaters (SOI220P)**, provided by the `cornerstone_forge.SOI220P` subpackage.
 
@@ -7,8 +12,9 @@ Process data sourced from [cornerstone-uos/cornerstone-pdk](https://github.com/c
 
 The design goal is that **the technology is defined once by the user** and passed explicitly to each component factory — no global state is required.
 
-!!! note "Replaces `si_220nm_passive`"
-    SOI220P replaces the former SI 220 nm passive PDK (`cornerstone_forge.si_220nm_passive`, now deprecated). Cornerstone renamed the PDK cells and removed GDS layer 60 (EBL gratings) in this release. See [issue #23](https://github.com/David-GERARD/cornerstone-forge/issues/23).
+::: {.callout-note title="Replaces `si_220nm_passive`"}
+SOI220P replaces the former SI 220 nm passive PDK (`cornerstone_forge.si_220nm_passive`, now deprecated). Cornerstone renamed the PDK cells and removed GDS layer 60 (EBL gratings) in this release. See [issue #23](https://github.com/David-GERARD/cornerstone-forge/issues/23).
+:::
 
 ---
 
@@ -50,45 +56,61 @@ The SOI220P process uses a standard Silicon-on-Insulator stack. Nominal layer th
 
 ---
 
-## Layer map
+## Technology contents
 
-| Alias | GDS Layer | Description |
-|-------|-----------|-------------|
-| `grating_duv` | (6, 0) | DUV grating couplers — dark-field, 70 nm etch |
-| `wg_lf` | (3, 0) | Waveguide — light-field, 120 nm etch |
-| `wg_df` | (4, 0) | Waveguide — dark-field, 120 nm etch |
-| `rib_slab` | (5, 0) | Rib slab protect — light-field, 100 nm to BOX |
-| `heater_fil` | (39, 0) | TiN heater filaments — light-field |
-| `contact_pad` | (41, 0) | Al contact pads — light-field |
-| `FloorPlan` | (99, 0) | Cell outline |
-| `Label_Etch_DF` | (100, 0) | Labels — dark-field, not DRC-checked |
-| `LD_BottomContacts` | (43, 2) | Laser integration — bottom contacts in the laser slot |
-| `LD_Trench` | (47, 2) | Laser integration — laser slot |
-| `PD_BBox` | (140, 1) | Photodiode bounding box (information only) |
-| `LD_BBox` | (143, 1) | Laser die bounding box (information only) |
-| `LD_Waveguide` | (144, 1) | Laser waveguide overlay (information only) |
-| `PD_Active` | (147, 1) | Photodiode active area (information only) |
-| `PD_Exclusion` | (150, 1) | Photodiode exclusion area (information only) |
-| `LD_Exclusion` | (151, 1) | Laser die exclusion area (information only) |
+The cells below build the technology with its process-nominal defaults and display its contents.
 
-`heater_fil` and `contact_pad` are declared electrically shorted in the technology. The laser and photodiode packaging layers have no extrusion.
+```{python}
+import math
 
+import matplotlib.pyplot as plt
+import photonforge as pf
+from photonforge.live_viewer import LiveViewer
+
+from cornerstone_forge import SOI220P as pdk
+
+tech = pdk.soi220p_pdk()
+pf.config.default_technology = tech
+tech
+```
+
+### Layer map
+
+The laser (`LD_*`) and photodiode (`PD_*`) packaging layers are for information only and have no
+extrusion. `heater_fil` and `contact_pad` are declared electrically connected.
+
+```{python}
+tech.layers
+```
 ---
 
 ## Port specs
 
-| Name | Waveguide | Band | Core width (µm) | Modes | n_eff target | Default bend radius (µm) |
-|------|-----------|------|-----------------|-------|-------------|--------------------------|
-| `strip_1310nm` | Strip | O (1310 nm) | 0.40 | 2 — TE + TM | 2.52 | 10 |
-| `rib_1310nm_TE` | Rib | O (1310 nm) | 0.40 | 1 — TE only | 2.52 | 25 |
-| `strip_1550nm` | Strip | C (1550 nm) | 0.45 | 2 — TE + TM | 2.38 | 10 |
-| `rib_1550nm_TE` | Rib | C (1550 nm) | 0.45 | 1 — TE only | 2.38 | 25 |
-| `strip_1550nm_MM` | Multimode strip | C (1550 nm) | 10.0 | 1 — TE only | 2.79 | not for bends |
-| `rib_1550nm_MM` | Multimode rib | C (1550 nm) | 10.0 | 1 — TE only | 2.79 | not for bends |
-| `dc` | — | — | 80.0 | — | — | 0 (electrical) |
+```{python}
+tech.ports
+```
 
-The multimode port specs are used at the wide end of the MM2SM tapers. Their simulation widths have not been optimised yet.
+The multimode port specs (`*_MM`) are used at the wide end of the MM2SM tapers. Their simulation
+widths have not been optimised yet.
 
+The figure below shows the cross-section of each optical port spec, at the centre wavelength of
+its band.
+
+```{python}
+#| fig-cap: "Cross-sections of the SOI220P optical port specs."
+names = sorted(name for name, spec in tech.ports.items() if spec.classification == "optical")
+ncols = 3
+nrows = math.ceil(len(names) / ncols)
+fig, axes = plt.subplots(nrows, ncols, figsize=(4 * ncols, 3 * nrows), layout="constrained")
+for ax, name in zip(axes.flat, names):
+    wavelength = 1.31 if "1310nm" in name else 1.55
+    pf.tidy3d_plot(tech.ports[name], frequency=pf.C_0 / wavelength, ax=ax)
+    ax.set_aspect("auto")
+    ax.set_title(name)
+for ax in axes.flat[len(names):]:
+    ax.set_visible(False)
+plt.show()
+```
 ---
 
 ## Technology API
@@ -192,6 +214,298 @@ A **Data** model is attached when S-parameter data is available; it is the activ
 | `floorplan_11_47mm_x_4_9mm` | Fixed 11.47 × 4.9 mm floorplan |
 | `Cell0_SOI220_1550nm_TE_Full_Packaging_Template` | Full-cell packaging template (E1–E62, 28 optical ports from P2 to P31, FPvertical_1–32) |
 | `Heater` | TiN heater with two contact pads (E1, E2) |
+
+---
+
+## Component gallery
+
+Each component is displayed with the PhotonForge
+[LiveViewer](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.live_viewer.LiveViewer.html).
+Run these cells locally to inspect the components interactively in your browser.
+
+```{python}
+viewer = LiveViewer()
+```
+
+### O-band — 1310 nm
+
+#### `SOI220_1310nm_TE_rib_1x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_rib_1x2_MMI"))
+```
+
+#### `SOI220_1310nm_TE_rib_2x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_rib_2x2_MMI"))
+```
+
+#### `SOI220_1310nm_TE_rib_90deg_bend`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_rib_90deg_bend"))
+```
+
+#### `SOI220_1310nm_TE_rib_GC`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_rib_GC"))
+```
+
+#### `SOI220_1310nm_TE_rib_crossing`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_rib_crossing"))
+```
+
+#### `SOI220_1310nm_TE_rib_waveguide`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_rib_waveguide"))
+```
+
+#### `SOI220_1310nm_TE_strip_1x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_1x2_MMI"))
+```
+
+#### `SOI220_1310nm_TE_strip_1x2_Ysplitter`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_1x2_Ysplitter"))
+```
+
+#### `SOI220_1310nm_TE_strip_2x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_2x2_MMI"))
+```
+
+#### `SOI220_1310nm_TE_strip_90deg_bend`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_90deg_bend"))
+```
+
+#### `SOI220_1310nm_TE_strip_GC`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_GC"))
+```
+
+#### `SOI220_1310nm_TE_strip_crossing`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_crossing"))
+```
+
+#### `SOI220_1310nm_TE_strip_waveguide`
+
+```{python}
+viewer(pdk.component("SOI220_1310nm_TE_strip_waveguide"))
+```
+
+### C-band — 1550 nm
+
+#### `SOI220_1550nm_TE_rib_1x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_1x2_MMI"))
+```
+
+#### `SOI220_1550nm_TE_rib_2x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_2x2_MMI"))
+```
+
+#### `SOI220_1550nm_TE_rib_90deg_bend`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_90deg_bend"))
+```
+
+#### `SOI220_1550nm_TE_rib_GC`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_GC"))
+```
+
+#### `SOI220_1550nm_TE_rib_MZI`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_MZI"))
+```
+
+#### `SOI220_1550nm_TE_rib_crossing`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_crossing"))
+```
+
+#### `SOI220_1550nm_TE_rib_waveguide`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_waveguide"))
+```
+
+#### `SOI220_1550nm_TE_rib_MM2SM_taper`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib_MM2SM_taper"))
+```
+
+#### `SOI220_1550nm_TE_rib2strip_taper`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_rib2strip_taper"))
+```
+
+#### `SOI220_1550nm_TE_strip_1x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_1x2_MMI"))
+```
+
+#### `SOI220_1550nm_TE_strip_1x2_Ysplitter`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_1x2_Ysplitter"))
+```
+
+#### `SOI220_1550nm_TE_strip_2x2_MMI`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_2x2_MMI"))
+```
+
+#### `SOI220_1550nm_TE_strip_90deg_bend`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_90deg_bend"))
+```
+
+#### `SOI220_1550nm_TE_strip_GC`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_GC"))
+```
+
+#### `SOI220_1550nm_TE_strip_apodized_GC_focusing_v1p0`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_apodized_GC_focusing_v1p0"))
+```
+
+#### `SOI220_1550nm_TE_strip_MZI`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_MZI"))
+```
+
+#### `SOI220_1550nm_TE_strip_crossing`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_crossing"))
+```
+
+#### `SOI220_1550nm_TE_strip_waveguide`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_waveguide"))
+```
+
+#### `SOI220_1550nm_TE_strip_MM2SM_taper`
+
+```{python}
+viewer(pdk.component("SOI220_1550nm_TE_strip_MM2SM_taper"))
+```
+
+#### `SOI220_Full_LD_DC1550HP01_Integrated`
+
+```{python}
+viewer(pdk.component("SOI220_Full_LD_DC1550HP01_Integrated"))
+```
+
+#### `SOI220_Full_LD_DC1550HP01_Integrated_or_GC`
+
+```{python}
+viewer(pdk.component("SOI220_Full_LD_DC1550HP01_Integrated_or_GC"))
+```
+
+#### `SOI220_Full_LD_DC1550HP01_Integrated_with_GC`
+
+```{python}
+viewer(pdk.component("SOI220_Full_LD_DC1550HP01_Integrated_with_GC"))
+```
+
+#### `SOI220_Half_LD_DC1550HP01_Integrated`
+
+```{python}
+viewer(pdk.component("SOI220_Half_LD_DC1550HP01_Integrated"))
+```
+
+#### `SOI220_Half_LD_DC1550HP01_Integrated_or_GC`
+
+```{python}
+viewer(pdk.component("SOI220_Half_LD_DC1550HP01_Integrated_or_GC"))
+```
+
+#### `SOI220_Half_LD_DC1550HP01_Integrated_with_GC`
+
+```{python}
+viewer(pdk.component("SOI220_Half_LD_DC1550HP01_Integrated_with_GC"))
+```
+
+#### `SOI220_PD_FCI300B1_Integrated`
+
+```{python}
+viewer(pdk.component("SOI220_PD_FCI300B1_Integrated"))
+```
+
+#### `SOI220_PD_FCI300B1_Plain`
+
+```{python}
+viewer(pdk.component("SOI220_PD_FCI300B1_Plain"))
+```
+
+### Band-agnostic components
+
+#### `floorplan`
+
+```{python}
+viewer(pdk.component("floorplan"))
+```
+
+#### `floorplan_11_47mm_x_4_9mm`
+
+```{python}
+viewer(pdk.component("floorplan_11_47mm_x_4_9mm"))
+```
+
+#### `floorplan_5_5mm_x_4_9mm`
+
+```{python}
+viewer(pdk.component("floorplan_5_5mm_x_4_9mm"))
+```
+
+#### `Cell0_SOI220_1550nm_TE_Full_Packaging_Template`
+
+```{python}
+viewer(pdk.component("Cell0_SOI220_1550nm_TE_Full_Packaging_Template"))
+```
+
+#### `Heater`
+
+```{python}
+viewer(pdk.component("Heater"))
+```
+
+```{python}
+viewer.stop()
+```
 
 ---
 

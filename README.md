@@ -83,8 +83,8 @@ uv run pytest
 | Run tests | `uv run pytest` |
 | Lint | `uv run ruff check .` |
 | Format | `uv run ruff format .` |
-| Preview docs | `uv run --group docs mkdocs serve` |
-| Build docs | `uv run --group docs mkdocs build` |
+| Preview docs | `uv run --group notebooks quarto preview` |
+| Build docs | `uv run --group notebooks quarto render` |
 | Preview a notebook | `uv run --group notebooks quarto preview notebooks/SOI220P/example-design.qmd` |
 
 ### Notebooks (Quarto)
@@ -115,7 +115,7 @@ The notebooks in `notebooks/<technology>/` are [Quarto](https://quarto.org/) doc
 ```
 cornerstone-forge/
 ├── pyproject.toml                  # cornerstone-forge project config
-├── mkdocs.yml
+├── _quarto.yml                     # Documentation website (Quarto)
 ├── docs/
 │   └── pdks/                       # One reference page per PDK
 ├── src/cornerstone_forge/

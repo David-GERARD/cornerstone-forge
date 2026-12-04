@@ -1,4 +1,6 @@
-# Developer Tools
+---
+title: "Developer Tools"
+---
 
 This page describes the tools used to develop, test, and document Cornerstone Forge.
 
@@ -24,9 +26,8 @@ Key commands:
 |---------|---------|
 | `uv sync` | Install all main dependencies |
 | `uv sync --group dev` | Include development tools |
-| `uv sync --group docs` | Include documentation tools |
-| `uv sync --group notebooks` | Include the Jupyter kernel and Quarto execution dependencies for the notebooks |
-| `uv sync --group dev --group docs` | Full contributor setup |
+| `uv sync --group notebooks` | Include the Jupyter kernel and Quarto execution dependencies for the notebooks and the documentation |
+| `uv sync --group dev --group notebooks` | Full contributor setup |
 | `uv run <cmd>` | Run a command inside the project environment |
 | `uv add --group dev <pkg>` | Add a dev dependency |
 
@@ -96,7 +97,7 @@ Test files follow the `*_test.py` naming convention and are organised by topic:
 ## Quarto
 
 [Quarto](https://quarto.org/) is used for the notebooks in `notebooks/<technology>/`, written as
-`.qmd` files. The Quarto CLI is installed separately from the
+`.qmd` files, and for this documentation website. The Quarto CLI is installed separately from the
 [Quarto website](https://quarto.org/docs/get-started/); the Python side (Jupyter kernel) comes from
 the `notebooks` dependency group. In VS Code, use the
 [Quarto extension](https://marketplace.visualstudio.com/items?itemName=quarto.quarto) with the
@@ -108,18 +109,17 @@ uv run --group notebooks quarto preview <path/to/file>.qmd    # live preview
 uv run --group notebooks quarto render <path/to/file>.qmd     # render to HTML
 ```
 
-See [Notebooks](notebooks.md) for the full setup and workflow.
+See [Notebooks](notebooks.qmd) for the full setup and workflow.
 
 ---
 
-## MkDocs
+## Documentation website
 
-[MkDocs](https://www.mkdocs.org/) with the [Material theme](https://squidfunk.github.io/mkdocs-material/) generates this documentation site from Markdown files in `docs/`.
+The website is a [Quarto](https://quarto.org/) project configured in `_quarto.yml`. Rendering
+executes the Python cells of the documentation pages (e.g. the PDK reference), so it needs the
+`notebooks` dependency group and the Quarto CLI.
 
 ```bash
-uv run --group docs mkdocs serve   # live preview at http://127.0.0.1:8000
-uv run --group docs mkdocs build   # build static site to build/
+uv run --group notebooks quarto preview   # live preview of the website
+uv run --group notebooks quarto render    # build the static site to build/
 ```
-
-!!! tip
-    If `mkdocs` is also installed in the `dev` group, you can omit `--group docs`.

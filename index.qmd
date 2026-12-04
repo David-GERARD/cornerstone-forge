@@ -1,0 +1,5 @@
+---
+pagetitle: "Cornerstone Forge"
+---
+
+{{< include README.md >}}

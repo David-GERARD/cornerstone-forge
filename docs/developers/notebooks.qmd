@@ -1,4 +1,6 @@
-# Notebooks
+---
+title: "Notebooks"
+---
 
 Example and analysis notebooks live in `notebooks/<technology>/` (e.g. `notebooks/SOI220P/`).
 They are written as [Quarto](https://quarto.org/) documents (`.qmd`): plain-text Markdown files with
@@ -28,10 +30,11 @@ uses to execute Python chunks into the project's `.venv/`:
 uv sync --group dev --group notebooks
 ```
 
-!!! warning
-    `uv sync` removes packages that aren't part of the groups you request. Running a plain
-    `uv sync --group dev` afterwards uninstalls the notebook dependencies again; include
-    `--group notebooks` whenever you sync.
+::: {.callout-warning}
+`uv sync` removes packages that aren't part of the groups you request. Running a plain
+`uv sync --group dev` afterwards uninstalls the notebook dependencies again; include
+`--group notebooks` whenever you sync.
+:::
 
 Check that Quarto finds the project's Python and Jupyter:
 
@@ -98,6 +101,12 @@ run_fdtd = False
 in its setup chunk, and every chunk that talks to the cloud (or uses its results) is wrapped in
 `if run_fdtd:`. Rendering or running a notebook end-to-end is therefore free by default. Set
 `run_fdtd = True` only when you intend to run the simulations.
+
+Notebooks that only solve for modes run them locally with the Tidy3D mode solver from
+`tidy3d-extras`, at no FlexCredit cost. Local mode solves still need a Tidy3D API key for the
+licence check, which the website build does not have yet
+([issue #1](https://github.com/David-GERARD/cornerstone-forge/issues/1)), so these notebooks gate
+their mode solves with `run_mode_solves = False` until then.
 
 ---
 

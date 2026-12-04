@@ -157,12 +157,16 @@ _connections = [(_layer_specs["heater_fil"].layer, _layer_specs["contact_pad"].l
 ###############
 # LAYER THICKNESSES
 ###############
+_STRIP_THICKNESS = 0.22
+_DUV_GRATING_ETCH_DEPTH = 0.07  # [Si_Etch1_DUV_DF_70nm] shallow grating etch
+
 _thicknesses = {
     "box": 3.0,
-    "strip": 0.22,
+    "strip": _STRIP_THICKNESS,
     "rib_slab": 0.1,
     "ebeam_gratings": 0.125,  # Deprecated: EBL gratings (layer 60) removed from the process
-    "duv_gratings": 0.15,
+    # Silicon left in DUV-etched grating regions: 220 nm strip - 70 nm etch = 150 nm.
+    "duv_gratings": round(_STRIP_THICKNESS - _DUV_GRATING_ETCH_DEPTH, 3),
     "tox": 2.0,
     "heater_fil": 0.15,
     "contact_pad": 0.22,

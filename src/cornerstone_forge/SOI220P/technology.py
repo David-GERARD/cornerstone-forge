@@ -54,7 +54,8 @@ def soi220p_pdk(
         ebeam_gratings_thickness: Deprecated and ignored. EBL gratings (GDS layer 60) were
             removed from the Cornerstone process; gratings are defined on layer 6 (DUV) and
             use ``duv_gratings_thickness``.
-        duv_gratings_thickness: Thickness of the DUV gratings layer in um.
+        duv_gratings_thickness: Silicon thickness left in DUV-etched grating regions in um
+            (220 nm strip minus the 70 nm shallow etch).
         tox_thickness: Thickness of the top oxide SiO2 layer in um.
         heater_fil_thickness: Thickness of the heater filament layer in um.
         contact_pad_thickness: Thickness of the contact pad layer in um.

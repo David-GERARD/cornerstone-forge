@@ -55,7 +55,9 @@ def _import_component_with_ports(component_name: str, tech: pf.Technology) -> pf
     ``gds/`` directory alongside this module.  Ports with ``port_type:
     vertical_te`` are attached as :class:`pf.FiberPort` instances, named
     ``FP<name>``; all other ports are attached as :class:`pf.Port` instances,
-    named ``P<name[1:]>``.  The port ``input_direction`` is derived from
+    named ``E<name[1:]>`` for ``electrical_dc`` ports and ``P<name[1:]>``
+    otherwise (e.g. ``e1`` -> ``E1``, ``o1`` -> ``P1``), so that electrical and
+    optical ports sharing an index do not clash.  The port ``input_direction`` is derived from
     the YAML ``orientation`` field as ``(orientation + 180) % 360``, i.e. the
     direction power travels *into* the component, opposite to the outward port
     normal.
@@ -123,7 +125,8 @@ def _import_component_with_ports(component_name: str, tech: pf.Technology) -> pf
                 input_direction=input_direction,
                 spec=tech.ports[port_def["cross_section"]],
             )
-            component.add_port(port, f"P{port_def['name'][1:]}")
+            prefix = "E" if port_def.get("port_type") == "electrical_dc" else "P"
+            component.add_port(port, f"{prefix}{port_def['name'][1:]}")
 
     return component
 

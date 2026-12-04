@@ -1,9 +1,25 @@
 ---
 title: CSForge — Optical Port Boundary Optimisation (Web / Batch)
 jupyter: python3
+author:
+  - name: David Gerard
+    id: dg
+    orcid: 0009-0004-9171-6836
+    email: david.gerard.23@ucl.ac.uk
+    url: https://profiles.ucl.ac.uk/95497-david-gerard
+    affiliation:
+      - name: University College London
+        city: London
+abstract: >
+  This notebook finds the smallest simulation domain of each single-mode optical port spec of the
+  PDK (strip and rib waveguides at 1310 nm and 1550 nm) that keeps the effective index of the
+  fundamental mode accurate. For each port, it sweeps the vertical extent and the width of the
+  port in Tidy3D batch mode solves, takes the effective index of the widest domain as the
+  reference, and selects the smallest cross-section on which the effective index converges within
+  a threshold. The optimal limits and widths are exported to JSON for the PDK port specs. The
+  batch jobs are disabled by default (`run_fdtd = False`), as they consume FlexCredits.
 ---
 
-**Author:** [David Gerard](https://profiles.ucl.ac.uk/95497-david-gerard)
 
 ## Overview
 

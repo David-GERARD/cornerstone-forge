@@ -1,9 +1,27 @@
 ---
 title: CSForge — Example design
 jupyter: python3
+author:
+  - name: David Gerard
+    id: dg
+    orcid: 0009-0004-9171-6836
+    email: david.gerard.23@ucl.ac.uk
+    url: https://profiles.ucl.ac.uk/95497-david-gerard
+    affiliation:
+      - name: University College London
+        city: London
+abstract: >
+  This notebook designs a cascaded ring-resonator filter with the SOI220P PDK, following the
+  PhotonForge cascaded rings filter example. It builds the point couplers between a bus waveguide
+  and a ring and between two rings, assembles them into add-drop filters and coupled rings with
+  circuit models, and cascades three add-drop filters whose rings differ slightly in length. The
+  filter is then connected to the PDK strip grating couplers, whose response comes from their
+  S-parameter data, and the circuit model is used to test the effect of changing the ring lengths.
+  The FDTD simulations of the couplers and circuits are disabled by default (`run_fdtd = False`),
+  as they consume FlexCredits.
 ---
 
-**Author:** [David Gerard](https://profiles.ucl.ac.uk/95497-david-gerard) **Based on:** [PhotonForge Documentation - Cascaded Rings Filter](https://www.flexcompute.com/photonforge/doc/)
+**Based on:** [PhotonForge Documentation - Cascaded Rings Filter](https://www.flexcompute.com/photonforge/doc/)
 
 ## Overview
 

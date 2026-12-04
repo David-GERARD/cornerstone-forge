@@ -2,200 +2,168 @@
 
 import photonforge as pf
 
-from ._utils import _deprecated_cell, _import_component_with_ports, _load_data_model
+from ._utils import _import_component_with_ports, _load_data_model
 
 components = {}
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_RIB_2x1_MMI(tech: pf.Technology) -> pf.Component:
-    """2x1 MMI splitter, TE RIB waveguide, 1310 nm."""
-    mmi = _import_component_with_ports("SOI220nm_1310nm_TE_RIB_2x1_MMI", tech)
-    mmi.add_model(pf.Tidy3DModel(port_symmetries=[("P1", "P2", "P3")]), "Tidy3D")
-    mmi.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_RIB_2x1_MMI", list(mmi.ports.keys())), "Data"
-    )
+# RIB waveguide components
+####################################################################
+def SOI220_1310nm_TE_rib_1x2_MMI(tech: pf.Technology) -> pf.Component:
+    """1x2 MMI splitter, TE rib waveguide, 1310 nm."""
+    mmi = _import_component_with_ports("SOI220_1310nm_TE_rib_1x2_MMI", tech)
+    mmi.add_model(pf.Tidy3DModel(port_symmetries=[("P1", "P3", "P2")]), "Tidy3D")
     return mmi
 
 
-components["SOI220nm_1310nm_TE_RIB_2x1_MMI"] = SOI220nm_1310nm_TE_RIB_2x1_MMI
+components["SOI220_1310nm_TE_rib_1x2_MMI"] = SOI220_1310nm_TE_rib_1x2_MMI
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_RIB_2x2_MMI(tech: pf.Technology) -> pf.Component:
-    """2x2 MMI splitter, TE RIB waveguide, 1310 nm."""
-    mmi = _import_component_with_ports("SOI220nm_1310nm_TE_RIB_2x2_MMI", tech)
+def SOI220_1310nm_TE_rib_2x2_MMI(tech: pf.Technology) -> pf.Component:
+    """2x2 MMI coupler, TE rib waveguide, 1310 nm."""
+    mmi = _import_component_with_ports("SOI220_1310nm_TE_rib_2x2_MMI", tech)
+    # P1/P2 are the top/bottom inputs, P3/P4 the top/bottom outputs.
     mmi.add_model(
-        pf.Tidy3DModel(
-            port_symmetries=[
-                ("P3", "P4", "P1", "P2"),
-            ]
-        ),
+        pf.Tidy3DModel(port_symmetries=[("P2", "P1", "P4", "P3"), ("P3", "P4", "P1", "P2")]),
         "Tidy3D",
     )
-    mmi.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_RIB_2x2_MMI", list(mmi.ports.keys())), "Data"
-    )
     return mmi
 
 
-components["SOI220nm_1310nm_TE_RIB_2x2_MMI"] = SOI220nm_1310nm_TE_RIB_2x2_MMI
+components["SOI220_1310nm_TE_rib_2x2_MMI"] = SOI220_1310nm_TE_rib_2x2_MMI
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_RIB_90_Degree_Bend(tech: pf.Technology) -> pf.Component:
-    """90-degree bend, TE RIB waveguide, 1310 nm."""
-    bend = _import_component_with_ports("SOI220nm_1310nm_TE_RIB_90_Degree_Bend", tech)
+def SOI220_1310nm_TE_rib_90deg_bend(tech: pf.Technology) -> pf.Component:
+    """90-degree bend, TE rib waveguide, 1310 nm."""
+    bend = _import_component_with_ports("SOI220_1310nm_TE_rib_90deg_bend", tech)
     bend.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1")]), "Tidy3D")
-    bend.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_RIB_90_Degree_Bend", list(bend.ports.keys())), "Data"
-    )
+    bend.add_model(_load_data_model("SOI220_1310nm_TE_rib_90deg_bend", ["P1", "P2"]), "Data")
     return bend
 
 
-components["SOI220nm_1310nm_TE_RIB_90_Degree_Bend"] = SOI220nm_1310nm_TE_RIB_90_Degree_Bend
+components["SOI220_1310nm_TE_rib_90deg_bend"] = SOI220_1310nm_TE_rib_90deg_bend
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_RIB_Grating_Coupler(tech: pf.Technology) -> pf.Component:
-    """Grating coupler, TE RIB waveguide, 1310 nm.
-
-    Note:
-        Model will be implemented when fiber ports are added to the component definition.
-
-    """
-    return _import_component_with_ports("SOI220nm_1310nm_TE_RIB_Grating_Coupler", tech)
+def SOI220_1310nm_TE_rib_GC(tech: pf.Technology) -> pf.Component:
+    """Grating coupler, TE rib waveguide, 1310 nm."""
+    return _import_component_with_ports("SOI220_1310nm_TE_rib_GC", tech)
 
 
-components["SOI220nm_1310nm_TE_RIB_Grating_Coupler"] = SOI220nm_1310nm_TE_RIB_Grating_Coupler
+components["SOI220_1310nm_TE_rib_GC"] = SOI220_1310nm_TE_rib_GC
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_RIB_Waveguide(tech: pf.Technology) -> pf.Component:
-    """Straight waveguide, TE RIB, 1310 nm."""
-    straight = _import_component_with_ports("SOI220nm_1310nm_TE_RIB_Waveguide", tech)
+def SOI220_1310nm_TE_rib_crossing(tech: pf.Technology) -> pf.Component:
+    """Waveguide crossing, TE rib waveguide, 1310 nm."""
+    crossing = _import_component_with_ports("SOI220_1310nm_TE_rib_crossing", tech)
+    crossing.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1", "P4", "P3")]), "Tidy3D")
+    return crossing
+
+
+components["SOI220_1310nm_TE_rib_crossing"] = SOI220_1310nm_TE_rib_crossing
+
+
+####################################################################
+def SOI220_1310nm_TE_rib_waveguide(tech: pf.Technology) -> pf.Component:
+    """Straight waveguide, TE rib, 1310 nm."""
+    straight = _import_component_with_ports("SOI220_1310nm_TE_rib_waveguide", tech)
     straight.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1")]), "Tidy3D")
     return straight
 
 
-components["SOI220nm_1310nm_TE_RIB_Waveguide"] = SOI220nm_1310nm_TE_RIB_Waveguide
+components["SOI220_1310nm_TE_rib_waveguide"] = SOI220_1310nm_TE_rib_waveguide
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_RIB_Waveguide_Crossing(tech: pf.Technology) -> pf.Component:
-    """Waveguide crossing, TE RIB, 1310 nm."""
-    crossing = _import_component_with_ports("SOI220nm_1310nm_TE_RIB_Waveguide_Crossing", tech)
+# STRIP waveguide components
+####################################################################
+def SOI220_1310nm_TE_strip_1x2_MMI(tech: pf.Technology) -> pf.Component:
+    """1x2 MMI splitter, TE strip waveguide, 1310 nm."""
+    mmi = _import_component_with_ports("SOI220_1310nm_TE_strip_1x2_MMI", tech)
+    mmi.add_model(pf.Tidy3DModel(port_symmetries=[("P1", "P3", "P2")]), "Tidy3D")
+    return mmi
+
+
+components["SOI220_1310nm_TE_strip_1x2_MMI"] = SOI220_1310nm_TE_strip_1x2_MMI
+
+
+####################################################################
+def SOI220_1310nm_TE_strip_1x2_Ysplitter(tech: pf.Technology) -> pf.Component:
+    """1x2 Y-splitter, TE strip waveguide, 1310 nm."""
+    splitter = _import_component_with_ports("SOI220_1310nm_TE_strip_1x2_Ysplitter", tech)
+    splitter.add_model(pf.Tidy3DModel(port_symmetries=[("P1", "P3", "P2")]), "Tidy3D")
+    return splitter
+
+
+components["SOI220_1310nm_TE_strip_1x2_Ysplitter"] = SOI220_1310nm_TE_strip_1x2_Ysplitter
+
+
+####################################################################
+def SOI220_1310nm_TE_strip_2x2_MMI(tech: pf.Technology) -> pf.Component:
+    """2x2 MMI coupler, TE strip waveguide, 1310 nm."""
+    mmi = _import_component_with_ports("SOI220_1310nm_TE_strip_2x2_MMI", tech)
+    # P1/P2 are the top/bottom inputs, P3/P4 the top/bottom outputs.
+    mmi.add_model(
+        pf.Tidy3DModel(port_symmetries=[("P2", "P1", "P4", "P3"), ("P3", "P4", "P1", "P2")]),
+        "Tidy3D",
+    )
+    return mmi
+
+
+components["SOI220_1310nm_TE_strip_2x2_MMI"] = SOI220_1310nm_TE_strip_2x2_MMI
+
+
+####################################################################
+def SOI220_1310nm_TE_strip_90deg_bend(tech: pf.Technology) -> pf.Component:
+    """90-degree bend, TE strip waveguide, 1310 nm."""
+    bend = _import_component_with_ports("SOI220_1310nm_TE_strip_90deg_bend", tech)
+    bend.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1")]), "Tidy3D")
+    bend.add_model(_load_data_model("SOI220_1310nm_TE_strip_90deg_bend", ["P1", "P2"]), "Data")
+    return bend
+
+
+components["SOI220_1310nm_TE_strip_90deg_bend"] = SOI220_1310nm_TE_strip_90deg_bend
+
+
+####################################################################
+def SOI220_1310nm_TE_strip_GC(tech: pf.Technology) -> pf.Component:
+    """Grating coupler, TE strip waveguide, 1310 nm."""
+    gc = _import_component_with_ports("SOI220_1310nm_TE_strip_GC", tech)
+    # The S-parameter data lists the waveguide port first, then the fiber port.
+    gc.add_model(_load_data_model("SOI220_1310nm_TE_strip_GC", ["P1", "FPvertical_1"]), "Data")
+    return gc
+
+
+components["SOI220_1310nm_TE_strip_GC"] = SOI220_1310nm_TE_strip_GC
+
+
+####################################################################
+def SOI220_1310nm_TE_strip_crossing(tech: pf.Technology) -> pf.Component:
+    """Waveguide crossing, TE strip waveguide, 1310 nm."""
+    crossing = _import_component_with_ports("SOI220_1310nm_TE_strip_crossing", tech)
     crossing.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1", "P4", "P3")]), "Tidy3D")
     crossing.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_RIB_Waveguide_Crossing", list(crossing.ports.keys())),
-        "Data",
+        _load_data_model("SOI220_1310nm_TE_strip_crossing", ["P1", "P2", "P3", "P4"]), "Data"
     )
     return crossing
 
 
-components["SOI220nm_1310nm_TE_RIB_Waveguide_Crossing"] = SOI220nm_1310nm_TE_RIB_Waveguide_Crossing
+components["SOI220_1310nm_TE_strip_crossing"] = SOI220_1310nm_TE_strip_crossing
 
 
 ####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_STRIP_2x1_MMI(tech: pf.Technology) -> pf.Component:
-    """2x1 MMI splitter, TE STRIP waveguide, 1310 nm."""
-    mmi = _import_component_with_ports("SOI220nm_1310nm_TE_STRIP_2x1_MMI", tech)
-    mmi.add_model(pf.Tidy3DModel(port_symmetries=[("P1", "P2", "P3")]), "Tidy3D")
-    mmi.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_STRIP_2x1_MMI", list(mmi.ports.keys())), "Data"
-    )
-    return mmi
-
-
-components["SOI220nm_1310nm_TE_STRIP_2x1_MMI"] = SOI220nm_1310nm_TE_STRIP_2x1_MMI
-
-
-####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_STRIP_2x2_MMI(tech: pf.Technology) -> pf.Component:
-    """2x2 MMI splitter, TE STRIP waveguide, 1310 nm."""
-    mmi = _import_component_with_ports("SOI220nm_1310nm_TE_STRIP_2x2_MMI", tech)
-    mmi.add_model(
-        pf.Tidy3DModel(port_symmetries=[("P3", "P4", "P1", "P2")]),
-        "Tidy3D",
-    )
-    mmi.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_STRIP_2x2_MMI", list(mmi.ports.keys())), "Data"
-    )
-    return mmi
-
-
-components["SOI220nm_1310nm_TE_STRIP_2x2_MMI"] = SOI220nm_1310nm_TE_STRIP_2x2_MMI
-
-
-####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_STRIP_90_Degree_Bend(tech: pf.Technology) -> pf.Component:
-    """90-degree bend, TE STRIP waveguide, 1310 nm."""
-    bend = _import_component_with_ports("SOI220nm_1310nm_TE_STRIP_90_Degree_Bend", tech)
-    bend.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1")]), "Tidy3D")
-    bend.add_model(
-        _load_data_model("SOI220nm_1310nm_TE_STRIP_90_Degree_Bend", list(bend.ports.keys())),
-        "Data",
-    )
-    return bend
-
-
-components["SOI220nm_1310nm_TE_STRIP_90_Degree_Bend"] = SOI220nm_1310nm_TE_STRIP_90_Degree_Bend
-
-
-####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_STRIP_Grating_Coupler(tech: pf.Technology) -> pf.Component:
-    """Grating coupler, TE STRIP waveguide, 1310 nm.
-
-    Note:
-        Model will be implemented when fiber ports are added to the component definition.
-
-    """
-    return _import_component_with_ports("SOI220nm_1310nm_TE_STRIP_Grating_Coupler", tech)
-
-
-components["SOI220nm_1310nm_TE_STRIP_Grating_Coupler"] = SOI220nm_1310nm_TE_STRIP_Grating_Coupler
-
-
-####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_STRIP_Waveguide(tech: pf.Technology) -> pf.Component:
-    """Straight waveguide, TE STRIP, 1310 nm."""
-    straight = _import_component_with_ports("SOI220nm_1310nm_TE_STRIP_Waveguide", tech)
+def SOI220_1310nm_TE_strip_waveguide(tech: pf.Technology) -> pf.Component:
+    """Straight waveguide, TE strip, 1310 nm."""
+    straight = _import_component_with_ports("SOI220_1310nm_TE_strip_waveguide", tech)
     straight.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1")]), "Tidy3D")
     return straight
 
 
-components["SOI220nm_1310nm_TE_STRIP_Waveguide"] = SOI220nm_1310nm_TE_STRIP_Waveguide
-
-
-####################################################################
-@_deprecated_cell
-def SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing(tech: pf.Technology) -> pf.Component:
-    """Waveguide crossing, TE STRIP, 1310 nm."""
-    crossing = _import_component_with_ports("SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing", tech)
-    crossing.add_model(pf.Tidy3DModel(port_symmetries=[("P2", "P1", "P4", "P3")]), "Tidy3D")
-    crossing.add_model(
-        _load_data_model(
-            "SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing", list(crossing.ports.keys())
-        ),
-        "Data",
-    )
-    return crossing
-
-
-components["SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing"] = (
-    SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing
-)
+components["SOI220_1310nm_TE_strip_waveguide"] = SOI220_1310nm_TE_strip_waveguide
 
 
 ####################################################################
@@ -206,9 +174,5 @@ if __name__ == "__main__":
     from .technology import soi220p_pdk
 
     tech = soi220p_pdk()
-    pf.config.default_technology = tech
-
     for name in component_names:
-        print(f"Component: {name}")
-        c = components[name]
-        print(f"  Ports: {list(c.ports.keys())}")
+        print(f"{name}: {list(components[name](tech).ports)}")

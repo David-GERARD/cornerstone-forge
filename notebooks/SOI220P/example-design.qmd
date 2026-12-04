@@ -52,11 +52,11 @@ port_spec = tech.ports["strip_1550nm"]
 ## Point Couplers
 
 Instead of solving the full cascaded problem in FDTD, we can solve for the two point couplers (i.e. coupling between the bus waveguide to ring waveguide and coupling between two ring waveguides).
-Then, we will be able to utilize the computed [S matrix](../guides/S_Parameters.ipynb) to dynamically vary the number of rings and run fast [circuit simulations](../guides/Circuit_Model.ipynb).
+Then, we will be able to utilize the computed [S matrix](https://docs.flexcompute.com/projects/photonforge/en/latest/guides/S_Parameters.html) to dynamically vary the number of rings and run fast [circuit simulations](https://docs.flexcompute.com/projects/photonforge/en/latest/guides/Circuit_Model.html).
 
-We use [parametric components](../guides/Parametric_Component_Library.ipynb) to quickly design both couplers:
-- [ring_coupler](../_autosummary/photonforge.parametric.ring_coupler.rst) for the bus, and
-- [dual_ring_coupler](../_autosummary/photonforge.parametric.dual_ring_coupler.rst) for the inter-ring coupling.
+We use [parametric components](https://docs.flexcompute.com/projects/photonforge/en/latest/guides/Parametric_Component_Library.html) to quickly design both couplers:
+- [ring_coupler](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.parametric.ring_coupler.html) for the bus, and
+- [dual_ring_coupler](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.parametric.dual_ring_coupler.html) for the inter-ring coupling.
 
 Note that we decrease the default mesh refinement from 20 to 15 minimal grid cells per wavelength to decrease the simulation size.
 That can slightly change the exact resonant frequencies of the filter, but fabrication imperfections usually have a much higher impact here, so that is not so important in this example.
@@ -101,7 +101,7 @@ if run_fdtd:
 ## Add drop filter
 
 Now that we have simulated S parameters for the point couplers, we use a netlist-driven layout to create an add-drop filter and look at the resonant response of the ring.
-The [component_from_netlist](../_autosummary/photonforge.component_from_netlist.rst) function can be used to build an add-drop filter component with a [circuit model](../_autosummary/photonforge.CircuitModel.rst).
+The [component_from_netlist](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.component_from_netlist.html) function can be used to build an add-drop filter component with a [circuit model](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.CircuitModel.html).
 
 ```{python}
 netlist_add_drop = {
@@ -302,7 +302,7 @@ The warnings can be safely ignored in this case, because our waveguides don't re
 
 ## Complete Design
 
-Finally, we will include [grating couplers](Grating_Coupler.ipynb) to the cascaded filter that can be used to couple light into and out of the chip.
+Finally, we will include [grating couplers](https://docs.flexcompute.com/projects/photonforge/en/latest/examples/Grating_Coupler.html) to the cascaded filter that can be used to couple light into and out of the chip.
 The Cornerstone PDK already provides a grating designed for the port specification we chose, so we don't have to design it from scratch:
 
 ```{python}
@@ -310,7 +310,7 @@ grating_coupler = pdk.component("SOI220_1550nm_TE_strip_GC")
 grating_coupler
 ```
 
-The grating can be easily simulated in Tidy3D just as we did with other components, but because of its size, we will demonstrate the flexibility in PhotonForge to use pre-computed or experimental data from Touchstone files using a [data model](../guides/Data_Model.ipynb).
+The grating can be easily simulated in Tidy3D just as we did with other components, but because of its size, we will demonstrate the flexibility in PhotonForge to use pre-computed or experimental data from Touchstone files using a [data model](https://docs.flexcompute.com/projects/photonforge/en/latest/guides/Data_Model.html).
 
 In order to facilitate the distribution of this example, the file data is embedded here, so we will first write it to a file (this data file would have been provided by previous computations or experiments).
 
@@ -377,11 +377,11 @@ We see that overall filter response has a spectral dependence due to the wavelen
 
 ## Testing Variations
 
-The Circuit model allows us to test the effect of parameter changes in technologies, components, and models in specific references through the `updates` keyword argument available in the Circuit model's [start](../_autosummary/photonforge.CircuitModel.rst#photonforge.CircuitModel.start) method.
+The Circuit model allows us to test the effect of parameter changes in technologies, components, and models in specific references through the `updates` keyword argument available in the Circuit model's [start](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.CircuitModel.html#photonforge.CircuitModel.start) method.
 
 In this case we want to see the effect of changing the resonance frequency of each ring in the filter circuit by modifying the added lengths in each of them.
 For that, we set a dictionary of updates that first matches each add/drop filter by name (`"create_add_drop_…"`) at any depth of the dependency tree (the value `None` in the reference specification tuple indicates that whatever follows ca match at any depth).
-Within each add/drop filter, we select references whose component name starts with "straight" using a regular expression (`.*` will match any suffix), and, finally, update the model of those components (which are [Waveguide models](../_autosummary/photonforge.WaveguideModel.rst)) with a new length parameter.
+Within each add/drop filter, we select references whose component name starts with "straight" using a regular expression (`.*` will match any suffix), and, finally, update the model of those components (which are [Waveguide models](https://docs.flexcompute.com/projects/photonforge/en/latest/_autosummary/photonforge.WaveguideModel.html)) with a new length parameter.
 
 ```{python}
 if run_fdtd:

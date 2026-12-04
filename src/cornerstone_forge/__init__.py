@@ -2,7 +2,7 @@
 
 Each technology is implemented as a subpackage, e.g.::
 
-    from cornerstone_forge import si_220nm_passive as cs
+    from cornerstone_forge import SOI220P as pdk
 """
 
 from importlib.metadata import version

@@ -1,4 +1,6 @@
-# Contributor Installation
+---
+title: "Contributor Installation"
+---
 
 Follow these steps to set up a local development environment for Cornerstone Forge.
 

@@ -1,7 +1,10 @@
-# Usage
+---
+title: "Usage"
+---
 
-!!! warning "Coming soon"
-    Full usage documentation will be published alongside the PyPI release.
+::: {.callout-warning title="Coming soon"}
+Full usage documentation will be published alongside the PyPI release.
+:::
 
 ---
 

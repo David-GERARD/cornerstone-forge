@@ -1,4 +1,6 @@
-# Developer Tools
+---
+title: "Developer Tools"
+---
 
 This page describes the tools used to develop, test, and document Cornerstone Forge.
 
@@ -121,5 +123,6 @@ uv run --group docs mkdocs serve   # live preview at http://127.0.0.1:8000
 uv run --group docs mkdocs build   # build static site to build/
 ```
 
-!!! tip
-    If `mkdocs` is also installed in the `dev` group, you can omit `--group docs`.
+::: {.callout-tip}
+If `mkdocs` is also installed in the `dev` group, you can omit `--group docs`.
+:::

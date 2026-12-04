@@ -1,4 +1,6 @@
-# Build & Workflow Reference
+---
+title: "Build & Workflow Reference"
+---
 
 Common day-to-day commands for working on Cornerstone Forge.
 

@@ -1,8 +1,11 @@
-# Installation
+---
+title: "Installation"
+---
 
-!!! warning "Coming soon"
-    Cornerstone Forge has not yet been published to PyPI.
-    This page will be updated once the package is available.
+::: {.callout-warning title="Coming soon"}
+Cornerstone Forge has not yet been published to PyPI.
+This page will be updated once the package is available.
+:::
 
 ---
 

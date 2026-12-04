@@ -1,4 +1,6 @@
-# Notebooks
+---
+title: "Notebooks"
+---
 
 Example and analysis notebooks live in `notebooks/<technology>/` (e.g. `notebooks/SOI220P/`).
 They are written as [Quarto](https://quarto.org/) documents (`.qmd`): plain-text Markdown files with
@@ -28,10 +30,11 @@ uses to execute Python chunks into the project's `.venv/`:
 uv sync --group dev --group notebooks
 ```
 
-!!! warning
-    `uv sync` removes packages that aren't part of the groups you request. Running a plain
-    `uv sync --group dev` afterwards uninstalls the notebook dependencies again; include
-    `--group notebooks` whenever you sync.
+::: {.callout-warning}
+`uv sync` removes packages that aren't part of the groups you request. Running a plain
+`uv sync --group dev` afterwards uninstalls the notebook dependencies again; include
+`--group notebooks` whenever you sync.
+:::
 
 Check that Quarto finds the project's Python and Jupyter:
 

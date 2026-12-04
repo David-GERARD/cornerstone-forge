@@ -24,13 +24,23 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
-      # The docs don't import cornerstone_forge, so skip installing the
-      # project and its (heavy) runtime dependencies.
-      - name: Install docs dependencies
-        run: uv sync --locked --only-group docs
+      # The website executes the Python cells of the docs pages and notebooks, so it needs the
+      # package and the notebooks group (Jupyter kernel, tidy3d-extras).
+      - name: Install the package and the notebooks dependencies
+        run: uv sync --locked --group notebooks
+
+      - name: Install Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
 
       - name: Build documentation
-        run: uv run --no-sync mkdocs build --strict
+        run: uv run --no-sync quarto render
+        env:
+          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+          # Solve port modes locally if a page ever needs it, instead of on the Tidy3D cloud.
+          TIDY3D_PLUGINS__PHOTONFORGE__USE_LOCAL_MODE_SOLVER: "true"
+          TIDY3D_SIMULATION__USE_LOCAL_SUBPIXEL: "true"
 
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v3

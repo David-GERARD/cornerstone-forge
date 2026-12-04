@@ -110,7 +110,7 @@ uv run --group notebooks quarto preview <path/to/file>.qmd    # live preview
 uv run --group notebooks quarto render <path/to/file>.qmd     # render to HTML
 ```
 
-See [Notebooks](notebooks.md) for the full setup and workflow.
+See [Notebooks](notebooks.qmd) for the full setup and workflow.
 
 ---
 

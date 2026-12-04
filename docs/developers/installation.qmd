@@ -48,7 +48,7 @@ uv sync --group dev --group docs
 ```
 
 To edit and run the notebooks, install the [Quarto CLI](https://quarto.org/docs/get-started/) and
-the notebook dependencies (see [Notebooks](notebooks.md) for the full setup, including VS Code):
+the notebook dependencies (see [Notebooks](notebooks.qmd) for the full setup, including VS Code):
 
 ```bash
 uv sync --group dev --group notebooks

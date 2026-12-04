@@ -4,7 +4,8 @@ Defines optical port specs for strip and rib waveguides at 1310 nm and 1550 nm, 
 an electrical DC port spec for heater pads.  Target effective-index (neff) values are
 taken from cspdk (https://github.com/gdsfactory/cspdk).
 
-Limits and widths were optimized through an EME neff convergence study (see Notebook),
+Limits and widths were optimized through a neff convergence study with the local Tidy3D mode
+solver (see ``notebooks/SOI220P/optical_ports_boundery_web.qmd``),
 except for the multimode cross-sections (``*_MM``), whose target neff comes from a mode solve
 of their fundamental TE mode and whose widths have not been optimized yet.
 """
@@ -25,7 +26,7 @@ def _ports(thicknesses: dict | None = None) -> dict:
 
     port_specs["strip_1310nm"] = pf.PortSpec(
         description="Strip waveguide port, TE and TM polarization at 1310nm.",
-        width=0.6804,
+        width=0.7937,
         limits=(-0.39, 0.61),
         num_modes=2,
         default_radius=10,
@@ -35,7 +36,7 @@ def _ports(thicknesses: dict | None = None) -> dict:
 
     port_specs["rib_1310nm_TE"] = pf.PortSpec(
         description="Rib waveguide port, single mode at 1310nm, TE polarization.",
-        width=2.8556,
+        width=1.2999,
         limits=(-0.14, 0.36),
         num_modes=1,
         polarization="TE",
@@ -49,7 +50,7 @@ def _ports(thicknesses: dict | None = None) -> dict:
 
     port_specs["strip_1550nm"] = pf.PortSpec(
         description="Strip waveguide port, TE and TM polarization at 1550nm.",
-        width=0.7937,
+        width=0.9259,
         limits=(-0.14, 0.36),
         num_modes=2,
         default_radius=10,

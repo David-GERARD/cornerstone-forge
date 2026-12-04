@@ -4,7 +4,9 @@ Defines optical port specs for strip and rib waveguides at 1310 nm and 1550 nm, 
 an electrical DC port spec for heater pads.  Target effective-index (neff) values are
 taken from cspdk (https://github.com/gdsfactory/cspdk).
 
-Limits and widths were optimized through an EME neff convergence study (see Notebook).
+Limits and widths were optimized through an EME neff convergence study (see Notebook),
+except for the multimode cross-sections (``*_MM``), whose target neff comes from a mode solve
+of their fundamental TE mode and whose widths have not been optimized yet.
 """
 
 import photonforge as pf
@@ -66,6 +68,30 @@ def _ports(thicknesses: dict | None = None) -> dict:
         path_profiles=[
             (0.45, 0, _layer_specs["wg_lf"].layer),
             (10.45, 0, _layer_specs["rib_slab"].layer),
+        ],
+    )
+
+    # Multimode cross-sections, used at the wide end of the MM2SM tapers only (not for bends).
+    port_specs["strip_1550nm_MM"] = pf.PortSpec(
+        description="Multimode strip waveguide port, fundamental TE mode at 1550nm.",
+        width=11.0,
+        limits=(-0.14, 0.36),
+        num_modes=1,
+        polarization="TE",
+        target_neff=2.79,
+        path_profiles=[(10.0, 0, _layer_specs["wg_lf"].layer)],
+    )
+
+    port_specs["rib_1550nm_MM"] = pf.PortSpec(
+        description="Multimode rib waveguide port, fundamental TE mode at 1550nm.",
+        width=11.0,
+        limits=(-0.14, 0.36),
+        num_modes=1,
+        polarization="TE",
+        target_neff=2.79,
+        path_profiles=[
+            (10.0, 0, _layer_specs["wg_lf"].layer),
+            (20.0, 0, _layer_specs["rib_slab"].layer),
         ],
     )
 

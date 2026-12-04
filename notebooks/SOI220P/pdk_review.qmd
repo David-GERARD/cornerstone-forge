@@ -1,5 +1,18 @@
 ---
 title: CSForge — SOI220P component port review
+author:
+  - name: David Gerard
+    id: dg
+    orcid: 0009-0004-9171-6836
+    email: david.gerard.23@ucl.ac.uk
+    url: https://profiles.ucl.ac.uk/95497-david-gerard
+    affiliation:
+      - name: University College London
+        city: London
+abstract: >
+  This notebook shows each SOI220P PDK component in the PhotonForge LiveViewer and asks whether
+  its ports are correctly placed, then lists the components whose ports need fixing. It waits for
+  keyboard input, so it is not executed when the website is built.
 execute:
   enabled: false
 jupyter: python3

@@ -11,7 +11,7 @@ project:
     - notebooks/SOI220P/example-design.qmd
     - notebooks/SOI220P/sidewall_angle_montecarlo.qmd
     - notebooks/SOI220P/optical_ports_boundery_web.qmd
-    - notebooks/SOI220P/component.py
+    - notebooks/SOI220P/pdk_review.qmd
 
 website:
   title: "Cornerstone Forge"
@@ -53,7 +53,7 @@ website:
           - text: Optical port boundary optimisation
             href: notebooks/SOI220P/optical_ports_boundery_web.qmd
           - text: Component port review
-            href: notebooks/SOI220P/component.py
+            href: notebooks/SOI220P/pdk_review.qmd
     right:
       - icon: github
         href: https://github.com/David-GERARD/cornerstone-forge

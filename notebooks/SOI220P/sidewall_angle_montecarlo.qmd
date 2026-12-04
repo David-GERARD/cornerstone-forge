@@ -15,7 +15,8 @@ abstract: >
   fabrication, affects the effective index of the `strip_1550nm` port at 1550 nm. It rebuilds the
   PDK technology for sidewall angles from 0° (vertical walls) to 20°, solves the two guided modes
   of the port for each angle with the local Tidy3D mode solver, and plots their effective indices
-  against the angle. The mode solves run on this machine and do not consume FlexCredits.
+  against the angle. The mode solves run on this machine and do not consume FlexCredits; they are
+  disabled by default (`run_mode_solves = False`) until the website build has a Tidy3D API key.
 ---
 
 
@@ -24,6 +25,15 @@ abstract: >
 Quantifies how manufacturing variation in the Si waveguide sidewall angle affects the effective index ($n_\mathrm{eff}$) of the `strip_1550nm` port at 1550 nm.
 
 Sidewall angles from 0° (ideal vertical walls) to 20° are swept with the local Tidy3D mode solver (from `tidy3d-extras`). Results are parsed into a tidy DataFrame and plotted for both guided modes.
+
+::: {.callout-warning}
+## Mode solves disabled
+The mode solves of this notebook are disabled (`run_mode_solves = False`), so its results are not
+shown on the website. Solving modes locally needs a Tidy3D API key, which the website build does
+not have yet (see [issue #1](https://github.com/David-GERARD/cornerstone-forge/issues/1)). To see
+the results, set `run_mode_solves = True` and run the notebook locally: the 20 mode solves take
+less than a minute.
+:::
 
 ## 1. Setup
 
@@ -51,6 +61,10 @@ pf.config.default_technology = tech
 td.config.simulation.use_local_subpixel = True
 # The tight port domain cuts the mode tails, so hide Tidy3D's "does not decay" warnings.
 td.config.logging.level = "ERROR"
+
+# Disabled until the website build has a Tidy3D API key (issue #1). Set to True to solve the
+# modes locally; this does not consume FlexCredits.
+run_mode_solves = False
 ```
 
 ### 1.1 Port specification
@@ -79,21 +93,22 @@ def pre(sidewall_angle: float, port_spec: str, wavelength: float) -> td.ModeSimu
 Build one `ModeSimulation` per angle and solve them locally, in parallel on all CPU cores.
 
 ```{python}
-sidewall_angles = np.linspace(0, 20, 20)
+if run_mode_solves:
+    sidewall_angles = np.linspace(0, 20, 20)
 
-sims = {
-    f"angle_{a:.2f}": pre(sidewall_angle=a, port_spec="strip_1550nm", wavelength=1.55)
-    for a in sidewall_angles
-}
-
-
-def _solve(item):
-    task_name, simulation = item
-    return task_name, simulation.run_local()
+    sims = {
+        f"angle_{a:.2f}": pre(sidewall_angle=a, port_spec="strip_1550nm", wavelength=1.55)
+        for a in sidewall_angles
+    }
 
 
-with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
-    results = dict(executor.map(_solve, sims.items()))
+    def _solve(item):
+        task_name, simulation = item
+        return task_name, simulation.run_local()
+
+
+    with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
+        results = dict(executor.map(_solve, sims.items()))
 ```
 
 ## 3. Results
@@ -101,34 +116,36 @@ with ThreadPoolExecutor(max_workers=os.cpu_count()) as executor:
 Flatten the solver output into a tidy DataFrame — one row per (angle, mode) — then plot $n_\mathrm{eff}$ vs sidewall angle for each mode.
 
 ```{python}
-rows = []
-for task_name, sim_data in results.items():
-    angle = float(task_name.replace("angle_", ""))
-    for (_, mode_idx), row in sim_data.modes.to_dataframe().iterrows():
-        rows.append({
-            "sidewall_angle_deg": angle,
-            "mode_index":         int(mode_idx),
-            "n_eff":              row["n eff"],
-            "k_eff":              row["k eff"],
-            "mode_area":          row["mode area"],
-        })
+if run_mode_solves:
+    rows = []
+    for task_name, sim_data in results.items():
+        angle = float(task_name.replace("angle_", ""))
+        for (_, mode_idx), row in sim_data.modes.to_dataframe().iterrows():
+            rows.append({
+                "sidewall_angle_deg": angle,
+                "mode_index":         int(mode_idx),
+                "n_eff":              row["n eff"],
+                "k_eff":              row["k eff"],
+                "mode_area":          row["mode area"],
+            })
 
-results_df = pd.DataFrame(rows).sort_values(["sidewall_angle_deg", "mode_index"]).reset_index(drop=True)
-results_df
+    results_df = pd.DataFrame(rows).sort_values(["sidewall_angle_deg", "mode_index"]).reset_index(drop=True)
+    display(results_df)
 ```
 
 ```{python}
-fig, axes = plt.subplots(1, 2, figsize=(12, 5), sharey=False)
+if run_mode_solves:
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5), sharey=False)
 
-for mode_idx, ax in enumerate(axes):
-    mode_df = results_df[results_df["mode_index"] == mode_idx].sort_values("sidewall_angle_deg")
-    ax.plot(mode_df["sidewall_angle_deg"], mode_df["n_eff"], marker="o", linewidth=2)
-    ax.set_xlabel("Sidewall angle (°)")
-    ax.set_ylabel("$n_\\mathrm{eff}$")
-    ax.set_title(f"Mode {mode_idx} — $n_\\mathrm{{eff}}$ vs sidewall angle")
-    ax.grid(True, alpha=0.3)
+    for mode_idx, ax in enumerate(axes):
+        mode_df = results_df[results_df["mode_index"] == mode_idx].sort_values("sidewall_angle_deg")
+        ax.plot(mode_df["sidewall_angle_deg"], mode_df["n_eff"], marker="o", linewidth=2)
+        ax.set_xlabel("Sidewall angle (°)")
+        ax.set_ylabel("$n_\\mathrm{eff}$")
+        ax.set_title(f"Mode {mode_idx} — $n_\\mathrm{{eff}}$ vs sidewall angle")
+        ax.grid(True, alpha=0.3)
 
-plt.suptitle("Strip 1550 nm — effect of sidewall angle on effective index")
-plt.tight_layout()
-plt.show()
+    plt.suptitle("Strip 1550 nm — effect of sidewall angle on effective index")
+    plt.tight_layout()
+    plt.show()
 ```

@@ -8,6 +8,7 @@ project:
     - docs/users/*.qmd
     - docs/developers/*.qmd
     - docs/pdks/*.qmd
+    - docs/releases/index.qmd
     - notebooks/SOI220P/example-design.qmd
     - notebooks/SOI220P/sidewall_angle_montecarlo.qmd
     - notebooks/SOI220P/optical_ports_boundery_web.qmd
@@ -39,6 +40,8 @@ website:
             href: docs/users/installation.qmd
           - text: Usage
             href: docs/users/usage.qmd
+          - text: Release notes
+            href: docs/releases/index.qmd
       - text: PDKs
         menu:
           - text: SOI220P

@@ -11,15 +11,15 @@ Once installed, each PDK is imported as a subpackage of `cornerstone_forge` and 
 
 ```python
 import photonforge as pf
-from cornerstone_forge import si_220nm_passive as pdk
+from cornerstone_forge import SOI220P as pdk
 
 # Register the technology
-tech = pdk.si_220nm_passive_pdk()
+tech = pdk.soi220p_pdk()
 pf.config.default_technology = tech
 
 # Use a component from the catalogue
-mmi = pdk.components["SOI220nm_1550nm_TE_STRIP_2x1_MMI"]
-print(list(mmi.ports.keys()))   # ['o1', 'o2', 'o3']
+mmi = pdk.component("SOI220_1550nm_TE_strip_1x2_MMI")
+print(list(mmi.ports.keys()))   # ['P1', 'P2', 'P3']
 ```
 
-For the full component catalogue and technology API, see the [PDK reference](../pdks/si_220nm_passive.md).
+For the full component catalogue and technology API, see the [PDK reference](../pdks/SOI220P.md).

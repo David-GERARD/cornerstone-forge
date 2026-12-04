@@ -11,7 +11,7 @@ Common day-to-day commands for working on Cornerstone Forge.
 uv run pytest
 
 # Single PDK
-uv run pytest tests/si_220nm_passive/
+uv run pytest tests/SOI220P/
 
 # Verbose with test names
 uv run pytest -v
@@ -79,7 +79,7 @@ The built site is written to `build/`. This directory is git-ignored.
 
 Each PDK is a subpackage of `cornerstone_forge`; no packaging changes are needed.
 
-1. Create the subpackage, following the structure of `si_220nm_passive`:
+1. Create the subpackage, following the structure of `SOI220P`:
 
     ```
     src/cornerstone_forge/<technology>/

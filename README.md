@@ -10,8 +10,16 @@ The `cornerstone-forge` package bundles one subpackage per Cornerstone technolog
 
 | Subpackage | Technology | Bands | Status |
 |------------|-----------|-------|--------|
-| `cornerstone_forge.si_220nm_passive` | SOI 220 nm — passive | O-band (1310 nm), C-band (1550 nm) | Available |
-| `cornerstone_forge.si_220nm_active` | SOI 220 nm — PN modulators | C-band (1550 nm) | In development |
+| `cornerstone_forge.SOI220P` | SOI 220 nm — passive, with heaters | O-band (1310 nm), C-band (1550 nm) | Available |
+| `cornerstone_forge.SOI220A` | SOI 220 nm — active | — | Coming soon |
+| `cornerstone_forge.SOI340` | SOI 340 nm — passive, with heaters | — | Coming soon |
+| `cornerstone_forge.SOI500` | SOI 500 nm — passive, with heaters | — | Coming soon |
+| `cornerstone_forge.SiN200` | SiN 200 nm, with heaters (visible) | — | Coming soon |
+| `cornerstone_forge.SiN300` | SiN 300 nm, with heaters | — | Coming soon |
+| `cornerstone_forge.Si_sus_bias` | Suspended Si (3.8 µm) | — | Coming soon |
+| `cornerstone_forge.Ge_on_Si` | Germanium on silicon (mid-IR) | — | Coming soon |
+
+> **Note** — `cornerstone_forge.si_220nm_passive` is deprecated: Cornerstone replaced the SI 220 nm passive PDK with SOI220P. Use `cornerstone_forge.SOI220P` instead.
 
 ---
 
@@ -27,14 +35,14 @@ To use the PDKs today, install from source by following the [contributor setup](
 
 ```python
 import photonforge as pf
-from cornerstone_forge import si_220nm_passive as pdk
+from cornerstone_forge import SOI220P as pdk
 
 # Register the technology globally
-pf.config.default_technology = pdk.si_220nm_passive_pdk()
+pf.config.default_technology = pdk.soi220p_pdk()
 
 # Pick a component from the catalogue
-mmi = pdk.components["SOI220nm_1550nm_TE_STRIP_2x1_MMI"]
-print(list(mmi.ports.keys()))  # ['o1', 'o2', 'o3']
+mmi = pdk.component("SOI220_1550nm_TE_strip_1x2_MMI")
+print(list(mmi.ports.keys()))  # ['P1', 'P2', 'P3']
 ```
 
 ---
@@ -77,7 +85,7 @@ uv run pytest
 | Format | `uv run ruff format .` |
 | Preview docs | `uv run --group docs mkdocs serve` |
 | Build docs | `uv run --group docs mkdocs build` |
-| Preview a notebook | `uv run --group notebooks quarto preview notebooks/si_220nm_passive/example-design.qmd` |
+| Preview a notebook | `uv run --group notebooks quarto preview notebooks/SOI220P/example-design.qmd` |
 
 ### Notebooks (Quarto)
 
@@ -111,14 +119,15 @@ cornerstone-forge/
 ├── docs/
 │   └── pdks/                       # One reference page per PDK
 ├── src/cornerstone_forge/
-│   ├── si_220nm_passive/           # Passive PDK
-│   └── si_220nm_active/            # Active PDK (in development)
+│   ├── SOI220P/                    # SOI 220 nm passive PDK
+│   ├── si_220nm_passive/           # Deprecated, use SOI220P
+│   └── SOI220A/, SOI340/, ...      # Other technologies (coming soon)
 ├── tests/
-│   └── si_220nm_passive/
+│   └── SOI220P/
 ├── notebooks/                      # Quarto (.qmd) notebooks
-│   └── si_220nm_passive/
+│   └── SOI220P/
 └── tools/
-    └── si_220nm_passive/           # Dev-only scripts and source data (not shipped)
+    └── SOI220P/                    # Dev-only scripts and source data (not shipped)
 ```
 
 ---

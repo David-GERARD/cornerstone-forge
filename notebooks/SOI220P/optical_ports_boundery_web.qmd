@@ -29,11 +29,11 @@ import tidy3d as td
 Load the CSForge PDK and inspect the available port specs and layer stack.
 
 ```{python}
-from cornerstone_forge import si_220nm_passive as pdk
+from cornerstone_forge import SOI220P as pdk
 import photonforge as pf
 
 # Build the technology and set it globally
-tech = pdk.si_220nm_passive_pdk(include_substrate=True, sidewall_angle_si=0.0)
+tech = pdk.soi220p_pdk(include_substrate=True, sidewall_angle_si=0.0)
 pf.config.default_technology = tech
 
 # Guardrail: cells gated by `run_fdtd` submit simulations to the Tidy3D cloud and

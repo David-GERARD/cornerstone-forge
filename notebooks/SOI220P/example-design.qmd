@@ -14,11 +14,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import tidy3d as td
 
-from cornerstone_forge import si_220nm_passive as pdk
+from cornerstone_forge import SOI220P as pdk
 import photonforge as pf
 
 # Build the technology and set it globally
-tech = pdk.si_220nm_passive_pdk(include_substrate=True, sidewall_angle_si=0.0)
+tech = pdk.soi220p_pdk(include_substrate=True, sidewall_angle_si=0.0)
 pf.config.default_technology = tech
 
 # Guardrail: cells gated by `run_fdtd` submit simulations to the Tidy3D cloud and
@@ -288,7 +288,7 @@ Finally, we will include [grating couplers](Grating_Coupler.ipynb) to the cascad
 The Cornerstone PDK already provides a grating designed for the port specification we chose, so we don't have to design it from scratch:
 
 ```{python}
-grating_coupler = pdk.component("SOI220nm_1550nm_TE_STRIP_Grating_Coupler")
+grating_coupler = pdk.component("SOI220_1550nm_TE_strip_GC")
 grating_coupler
 ```
 
@@ -325,8 +325,8 @@ netlist_layout = {
         (("grating1", "P1"), ("spacer1", "P1")),
     ],
     "ports": [
-        ("grating0", "FPvertical_TE"),
-        ("grating1", "FPvertical_TE"),
+        ("grating0", "FPvertical_1"),
+        ("grating1", "FPvertical_1"),
         ("filter", "AD0"),
         ("filter", "AD1"),
         ("filter", "AD2"),

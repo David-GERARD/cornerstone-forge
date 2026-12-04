@@ -1,6 +1,6 @@
 # Notebooks
 
-Example and analysis notebooks live in `notebooks/<technology>/` (e.g. `notebooks/si_220nm_passive/`).
+Example and analysis notebooks live in `notebooks/<technology>/` (e.g. `notebooks/SOI220P/`).
 They are written as [Quarto](https://quarto.org/) documents (`.qmd`): plain-text Markdown files with
 executable ```` ```{python} ```` code chunks. Unlike `.ipynb` files, they don't store outputs, so
 diffs stay small and reviewable.
@@ -73,10 +73,10 @@ Run Quarto through `uv run` so that it uses the project's `.venv/`:
 
 ```bash
 # Live preview in the browser, re-rendered on save
-uv run --group notebooks quarto preview notebooks/si_220nm_passive/example-design.qmd
+uv run --group notebooks quarto preview notebooks/SOI220P/example-design.qmd
 
 # Render to HTML once
-uv run --group notebooks quarto render notebooks/si_220nm_passive/example-design.qmd
+uv run --group notebooks quarto render notebooks/SOI220P/example-design.qmd
 ```
 
 `uv run` puts `.venv/bin` first on the `PATH`, so Quarto picks up the project's Python. Outside

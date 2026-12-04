@@ -13,8 +13,9 @@ Cornerstone Forge is a single **uv project** that builds one distribution, `corn
 ```
 cornerstone-forge/              ← project root (pyproject.toml)
 └── src/cornerstone_forge/
-    ├── si_220nm_passive/       ← PDK subpackage
-    └── si_220nm_active/        ← PDK subpackage
+    ├── SOI220P/                ← PDK subpackage
+    ├── SOI220A/, SOI340/, ...  ← placeholder subpackages (coming soon)
+    └── si_220nm_passive/       ← deprecated, use SOI220P
 ```
 
 Key commands:
@@ -74,11 +75,11 @@ uv run ruff format --check . # check formatting without writing
 
 ## pytest
 
-[pytest](https://docs.pytest.org/) is the test runner. Tests live in `tests/`, with one directory per PDK subpackage (e.g. `tests/si_220nm_passive/`).
+[pytest](https://docs.pytest.org/) is the test runner. Tests live in `tests/`, with one directory per PDK subpackage (e.g. `tests/SOI220P/`).
 
 ```bash
 uv run pytest                          # run all tests
-uv run pytest tests/si_220nm_passive/  # run one PDK's tests
+uv run pytest tests/SOI220P/  # run one PDK's tests
 uv run pytest -v                       # verbose output
 ```
 

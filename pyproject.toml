@@ -76,4 +76,4 @@ extend-ignore = [
 convention = "google"
 
 [project.entry-points."photonforge.pdk"]
-"Cornerstone SI 220nm Passive" = "cornerstone_forge.si_220nm_passive"
+"Cornerstone SOI220P" = "cornerstone_forge.SOI220P"

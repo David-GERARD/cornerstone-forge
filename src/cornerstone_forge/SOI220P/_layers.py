@@ -78,9 +78,6 @@ patterns = {
 }
 
 _layer_specs = {
-    # Layer (60, 0) [Si_Etch0_EBL_DF_94nm] (EBL gratings) was removed from the Cornerstone
-    # SOI220P process: gratings are on layer (6, 0). Legacy GDS cells drawn on layer 60 are
-    # remapped to layer 6 on import (see ``_utils._LEGACY_LAYER_MAP``).
     "grating_duv": pf.LayerSpec(
         layer=(6, 0),
         description=(
@@ -221,7 +218,6 @@ _thicknesses = {
     "box": 3.0,
     "strip": _STRIP_THICKNESS,
     "rib_slab": 0.1,
-    "ebeam_gratings": 0.125,  # Deprecated: EBL gratings (layer 60) removed from the process
     # Silicon left in DUV-etched grating regions: 220 nm strip - 70 nm etch = 150 nm.
     "duv_gratings": round(_STRIP_THICKNESS - _DUV_GRATING_ETCH_DEPTH, 3),
     "tox": 2.0,
@@ -233,7 +229,6 @@ _thicknesses = {
 #     "box": 0.0,
 #     "strip": 0.02,
 #     "rib_slab": 0.02,
-#     "ebeam_gratings": 0.01,
 #     "duv_gratings": 0.01,
 #     "tox": 0.2,
 #     "heater_fil": 0.01,

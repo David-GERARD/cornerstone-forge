@@ -10,7 +10,6 @@ electrical medium can be overridden individually via keyword arguments.  Setting
 extends from ``-pf.Z_INF`` to the bottom of the BOX layer.
 """
 
-import warnings
 from typing import Literal
 
 import photonforge as pf
@@ -31,7 +30,6 @@ def soi220p_pdk(
     box_thickness: pft.PositiveDimension = _thicknesses["box"],
     waveguide_thickness: pft.PositiveDimension = _thicknesses["strip"],
     rib_slab_thickness: pft.PositiveDimension = _thicknesses["rib_slab"],
-    ebeam_gratings_thickness: pft.PositiveDimension = _thicknesses["ebeam_gratings"],
     duv_gratings_thickness: pft.PositiveDimension = _thicknesses["duv_gratings"],
     tox_thickness: pft.PositiveDimension = _thicknesses["tox"],
     heater_fil_thickness: pft.PositiveDimension = _thicknesses["heater_fil"],
@@ -51,9 +49,6 @@ def soi220p_pdk(
         box_thickness: Thickness of the BOX layer in um.
         waveguide_thickness: Thickness of the strip waveguide layer in um.
         rib_slab_thickness: Thickness of the rib slab layer in um.
-        ebeam_gratings_thickness: Deprecated and ignored. EBL gratings (GDS layer 60) were
-            removed from the Cornerstone process; gratings are defined on layer 6 (DUV) and
-            use ``duv_gratings_thickness``.
         duv_gratings_thickness: Silicon thickness left in DUV-etched grating regions in um
             (220 nm strip minus the 70 nm shallow etch).
         tox_thickness: Thickness of the top oxide SiO2 layer in um.
@@ -72,14 +67,6 @@ def soi220p_pdk(
         A parametric technology object.
 
     """
-    if ebeam_gratings_thickness != _thicknesses["ebeam_gratings"]:
-        warnings.warn(
-            "'ebeam_gratings_thickness' is deprecated and ignored: EBL gratings (GDS layer 60) "
-            "were removed from the Cornerstone process. Use 'duv_gratings_thickness' instead.",
-            FutureWarning,
-            stacklevel=2,
-        )
-
     masks = _masks
 
     layers = {k: v.copy() for k, v in _layer_specs.items()}

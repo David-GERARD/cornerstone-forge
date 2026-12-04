@@ -41,3 +41,15 @@ def test_si_220nm_passive_is_deprecated():
     sys.modules.pop("cornerstone_forge.si_220nm_passive", None)
     with pytest.warns(FutureWarning, match=r"Use cornerstone_forge\.SOI220P instead"):
         importlib.import_module("cornerstone_forge.si_220nm_passive")
+
+
+@pytest.mark.parametrize(
+    "technology",
+    ["SOI220A", "SOI340", "SOI500", "SiN200", "SiN300", "Si_sus_bias", "Ge_on_Si"],
+)
+def test_unimplemented_technology_warns(technology):
+    """Test that importing a technology that is not implemented yet warns users."""
+    module = f"cornerstone_forge.{technology}"
+    sys.modules.pop(module, None)
+    with pytest.warns(UserWarning, match="not implemented yet"):
+        importlib.import_module(module)

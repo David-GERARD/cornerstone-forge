@@ -1,0 +1,59 @@
+project:
+  type: website
+  output-dir: build
+  # Render only the documentation pages: other Markdown files in the repository (e.g. tests or
+  # tool READMEs) are not part of the website.
+  render:
+    - index.qmd
+    - docs/users/*.qmd
+    - docs/developers/*.qmd
+    - docs/pdks/*.qmd
+
+website:
+  title: "Cornerstone Forge"
+  description: "PhotonForge implementation of Cornerstone's silicon photonics PDKs"
+  repo-url: https://github.com/David-GERARD/cornerstone-forge
+  repo-actions: [issue]
+  page-navigation: true
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Contributors
+        menu:
+          - text: Tools
+            href: docs/developers/tools.qmd
+          - text: Installation
+            href: docs/developers/installation.qmd
+          - text: Build & Workflow
+            href: docs/developers/build.qmd
+          - text: Notebooks
+            href: docs/developers/notebooks.qmd
+      - text: Users
+        menu:
+          - text: Installation
+            href: docs/users/installation.qmd
+          - text: Usage
+            href: docs/users/usage.qmd
+      - text: PDKs
+        menu:
+          - text: SOI220P
+            href: docs/pdks/SOI220P.qmd
+    right:
+      - icon: github
+        href: https://github.com/David-GERARD/cornerstone-forge
+  page-footer:
+    center: "© 2026, David GERARD"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    code-copy: true
+
+execute:
+  # Docs pages are executed at every build; they only run local operations (no Tidy3D
+  # simulations).
+  freeze: false

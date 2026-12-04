@@ -674,6 +674,7 @@ notebooks = [
     { name = "ipykernel" },
     { name = "ipywidgets" },
     { name = "quarto" },
+    { name = "tidy3d-extras" },
 ]
 
 [package.metadata]
@@ -698,6 +699,7 @@ notebooks = [
     { name = "ipykernel", specifier = ">=7.3.0" },
     { name = "ipywidgets", specifier = ">=8.1.9" },
     { name = "quarto", specifier = ">=0.1.0" },
+    { name = "tidy3d-extras", specifier = ">=2.12.1" },
 ]
 
 [[package]]
@@ -3605,6 +3607,48 @@ trimesh = [
     { name = "networkx" },
     { name = "rtree" },
     { name = "trimesh" },
+]
+
+[[package]]
+name = "tidy3d-extras"
+version = "2.12.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "numpy", version = "2.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "tidy3d" },
+    { name = "xarray", version = "2025.6.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "xarray", version = "2025.12.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f1/df/ea75af45cede1fe657e45805d805ff0bc69018b6f1411f614a867042e796/tidy3d_extras-2.12.1-cp310-cp310-macosx_14_0_arm64.whl", hash = "sha256:e3e7f22710c554f377570c437b0174c006b1ba178f92a23ca601fb79615d71ae", size = 5470154, upload-time = "2026-10-15T13:12:37.05Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/ec/e03326bce3bb012913652eb83e2c7c2a618ef61295d8f720541f68ef5b6f/tidy3d_extras-2.12.1-cp310-cp310-macosx_14_0_x86_64.whl", hash = "sha256:8931286782ce968064f83ec9ae0371328955f43cec97d7d2f29667d29a5749ad", size = 5197223, upload-time = "2026-10-15T13:12:38.674Z" },
+    { url = "https://files.pythonhosted.org/packages/06/8f/d1eeb5f04475cd2ab095a3d6d27891b12dec4b7d673ea8f528013896f736/tidy3d_extras-2.12.1-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:891a5f77a823817b9c142d188e41a4661b56aa0dbac768aed25e26137f5d3b85", size = 7101935, upload-time = "2026-10-15T13:12:40.135Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/06/81da951c97eac8d493b2584ad8a9d5144fbf1107943401b67d2b9f45cf6b/tidy3d_extras-2.12.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5d25623a8dff04572e5d82d98dde76df979144376e4dfe8cbcdbd053e6f5b2c2", size = 6557192, upload-time = "2026-10-15T13:12:41.766Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/4f/f1883db4cc4e550da1b1531866f0bcda5ef83ef3ac632abb87f84be9cac4/tidy3d_extras-2.12.1-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:3bef18a88d9244e01a06baa651ea27b5e802c8c4c2775fea9cd3a726ffdd7f41", size = 5573525, upload-time = "2026-10-15T13:12:43.206Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/5d/c61c73df8fba5ad9107e1a915b905476a0d0e288b359dbc838c1fc5802aa/tidy3d_extras-2.12.1-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:2a8036098b20e80d02fbc31d51b324eb35caf7e1b0601a4b8f7d0b658a0818fa", size = 5598169, upload-time = "2026-10-15T13:12:44.878Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/cd/86f449d71fbbe270826452b7e36e7e248c1f23e2990ce1e65c5ae81a614f/tidy3d_extras-2.12.1-cp310-cp310-win_amd64.whl", hash = "sha256:145f6177a88241a78bc4a5b80b8aeda572ee3d96ea705a90ecb1e69f25fe4983", size = 4787443, upload-time = "2026-10-15T13:12:46.412Z" },
+    { url = "https://files.pythonhosted.org/packages/60/d3/4b0e7c7fdbdd8aa01eb48f07bb285aa159de5b6cde93819dae431a28d0f3/tidy3d_extras-2.12.1-cp311-cp311-macosx_14_0_arm64.whl", hash = "sha256:2dab3fa8e9ad57f0697887dc26a3fba79af53f7adad407df7fa522c72f8ffc1e", size = 5469884, upload-time = "2026-10-15T13:12:47.879Z" },
+    { url = "https://files.pythonhosted.org/packages/33/13/100f0792b37d37d788dda4b60721d1e818d4fe4eb7e8769dc835760be3c8/tidy3d_extras-2.12.1-cp311-cp311-macosx_14_0_x86_64.whl", hash = "sha256:9ead77a13839a6d99f52a94ef06b048eebc4a72360df41e8494334c63dcda848", size = 5196915, upload-time = "2026-10-15T13:12:49.827Z" },
+    { url = "https://files.pythonhosted.org/packages/57/8c/ec45655a0d10607a79dcdd51b0df113ea67ede9cb6342ce5f80ab247fcd2/tidy3d_extras-2.12.1-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:278e40ac533347a158cdd2f30208b5c06f97b15a1548684471e532d4e6788e60", size = 7100934, upload-time = "2026-10-15T13:12:51.513Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/b3/d9ad1068ea6cafdf1cfdfad779db52e070b6fbbf4053cf086d44bc1ef476/tidy3d_extras-2.12.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:db7848cf283427cec800f0f84228d6b0f4ca686a614a11b6c699f28c832cd027", size = 6557034, upload-time = "2026-10-15T13:12:53.249Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/ac/5b24eb3d230ca61dd89174ffd2817a194ff2e8f1f50ad0cd7d58fe0a8b55/tidy3d_extras-2.12.1-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:d29b51d099ad0719caf1d86b39413c97e4f19cb00931972776a2bcc3eb6f298b", size = 5572678, upload-time = "2026-10-15T13:12:54.719Z" },
+    { url = "https://files.pythonhosted.org/packages/40/40/0ebc82fa9829c0731a7c84674a2791a86d3b1ebccb5d27d796dfa04daa3d/tidy3d_extras-2.12.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:c5473990eea649e0a567382c104148317507c4fcea068b39c771a6e7e08aa156", size = 5597834, upload-time = "2026-10-15T13:12:56.162Z" },
+    { url = "https://files.pythonhosted.org/packages/47/09/0a8d9d1fe679651d1d8b54ae13a29efb70063b6e982f0f1e5ff97f7b433e/tidy3d_extras-2.12.1-cp311-cp311-win_amd64.whl", hash = "sha256:ded3802acd4db3745bb9e1e7f8ba3c2ab18ca134e17166579051eca7f88b13c4", size = 4787068, upload-time = "2026-10-15T13:12:57.559Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/aa/07ccb61eae621c511c104edffd09f701ab48ea19ab935899d2db3bb40ed0/tidy3d_extras-2.12.1-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:1d13acd436ddbf300dbfeafce233f7295174d4b64adfa40bf1ebc8a33d1defa2", size = 5470113, upload-time = "2026-10-15T13:12:58.963Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/8a/c4d0c481b1c0b4209ad3b2b8c8080a9134497bf7fd704d6933be6a281f94/tidy3d_extras-2.12.1-cp312-cp312-macosx_14_0_x86_64.whl", hash = "sha256:965fa2d840906933a434cbbc59793689240c48426b7209e3bb1ac2343011ed82", size = 5198514, upload-time = "2026-10-15T13:13:00.411Z" },
+    { url = "https://files.pythonhosted.org/packages/03/7c/015fb83b893e092ecbbd140eea5535673e37bf10ab0eb9dc0aa312c953c0/tidy3d_extras-2.12.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4135564a335a9849cc8afa9486f4083f6d6011c1cfb813404be9fd982c05dfd8", size = 7100484, upload-time = "2026-10-15T13:13:02.117Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/98/a7f6734f6b212254e48d64e6ebbe65adbe22ca8ea774fb64883eeb77ed11/tidy3d_extras-2.12.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b8b8673e542bd67f722b899389bdb366f444001c88cee8bb0a9f2167043c3f30", size = 6555329, upload-time = "2026-10-15T13:13:03.836Z" },
+    { url = "https://files.pythonhosted.org/packages/1d/c8/7c5ebbfcb4e32b8d6ea3442c64e4a4a61899635535d9ad8d5ae928a55d47/tidy3d_extras-2.12.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:9eb4981257b4f2488ff0a420f237072f6e1a662fd7c4a8b8ceda88c212808c05", size = 5572373, upload-time = "2026-10-15T13:13:05.78Z" },
+    { url = "https://files.pythonhosted.org/packages/11/26/9097c90cd311066468558820597bc73019ca0360457f2be034a3874c7b72/tidy3d_extras-2.12.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:7ce97f485e1be3ec546db2b6b9b207d6278ac0c1e7d38be340890f4888aa1c59", size = 5596402, upload-time = "2026-10-15T13:13:07.207Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/0e/941a3c54cc9ecdba95bddfcd13e9c99eaae5eb5b83689c80303ba0a0d53b/tidy3d_extras-2.12.1-cp312-cp312-win_amd64.whl", hash = "sha256:b956b3c973b1047c76d90315852bb16c7ee06d5aa4753044178939553114a5cf", size = 4787607, upload-time = "2026-10-15T13:13:08.666Z" },
+    { url = "https://files.pythonhosted.org/packages/83/28/26c29206351709e15d98dc6a03eb9a52b76905a90aa73509f97276bf5805/tidy3d_extras-2.12.1-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:787a81a8f26d0ab5627165e4ad0b18f6acfc9a60862f2b94b70d76eb827f0204", size = 5470114, upload-time = "2026-10-15T13:13:10.163Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/19/374759bb5b664d257447131197ab839ec5e5b0e54817f2f27d7855210782/tidy3d_extras-2.12.1-cp313-cp313-macosx_14_0_x86_64.whl", hash = "sha256:324800892288a038a17a67932d10a27e6caaf1d204e3ab9bc3557f6544ba2dbb", size = 5198518, upload-time = "2026-10-15T13:13:11.631Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/3b/c8f9a53a129c6146800e84c6e07d02e4010b2ff2b18a4467de6063d556aa/tidy3d_extras-2.12.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:79fd23f2c5b9027d37faf5381c7983861e07877461eba9deca91df66852c2512", size = 7100487, upload-time = "2026-10-15T13:13:13.453Z" },
+    { url = "https://files.pythonhosted.org/packages/84/30/58d6177ca03ea04b2de515d4b41ca064a8b15afc3b4a3b2f3aaf996240ae/tidy3d_extras-2.12.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6859cce62bd3d3bb09f6699c01761083301d907ab102c40171d0b09481ab4f36", size = 6555330, upload-time = "2026-10-15T13:13:14.969Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/9c/1a343c5591c461296338468a3f78e8d9c421115cecdd3dde8aff83832bfa/tidy3d_extras-2.12.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:56d15ad09fe5de91e428677b6796fe5f3be758f4fac9455da135a86a5ea75988", size = 5572375, upload-time = "2026-10-15T13:13:16.421Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/72/42411d84f265cad499f32feb782ad207c8b968e0851286eab18745715605/tidy3d_extras-2.12.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:35e4660fd125b5b6e1a1c4caad5e0d42a3dbcd0973ca82148bd0a3e3aac613ee", size = 5596403, upload-time = "2026-10-15T13:13:17.94Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/27/0950f5eab4d02a7f61eb601439bea79b3c334ef8bbba912ae1d25c6b09fa/tidy3d_extras-2.12.1-cp313-cp313-win_amd64.whl", hash = "sha256:1e5a21931175daf2d50713cc4af2a67496433c08be792601a91f8c3ceab536d9", size = 4787618, upload-time = "2026-10-15T13:13:19.674Z" },
 ]
 
 [[package]]

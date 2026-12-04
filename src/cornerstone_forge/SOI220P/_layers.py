@@ -3,10 +3,12 @@
 Layer specs (``_layer_specs``):
     Each key is a short alias used throughout the package; the value is a
     ``pf.LayerSpec`` carrying the GDS (layer, datatype) tuple, a human-readable
-    description, and a display colour.  Sourced from the Cornerstone PDK process
+    description, and a display colour.  Layers flagged ``is_info_only`` upstream (laser
+    and photodiode packaging layers) are included so that the corresponding PDK cells
+    load completely; they have no extrusion.  Sourced from the Cornerstone PDK process
     overview and layer file:
-    https://github.com/cornerstone-uos/cornerstone-pdk/blob/main/Si_220nm_passive/process_overview.yaml
-    https://github.com/cornerstone-uos/cornerstone-pdk/blob/main/Si_220nm_passive/layers.lyp
+    https://github.com/cornerstone-uos/cornerstone-pdk/blob/main/SOI220P/process_overview.yaml
+    https://github.com/cornerstone-uos/cornerstone-pdk/blob/main/SOI220P/layers.lyp
 
 Connections (``_connections``):
     List of (layer_a, layer_b) tuples that are electrically shorted.  Currently
@@ -14,7 +16,7 @@ Connections (``_connections``):
 
 Thicknesses (``_thicknesses``):
     Physical layer thicknesses in microns.  Sourced from:
-    https://github.com/cornerstone-uos/cornerstone-pdk/blob/main/Si_220nm_passive/process_overview.yaml
+    https://github.com/cornerstone-uos/cornerstone-pdk/blob/main/SOI220P/process_overview.yaml
 """
 
 import photonforge as pf
@@ -144,6 +146,61 @@ _layer_specs = {
         ),
         color="#8000ff18",
         pattern=patterns["I1"],
+    ),
+    # Packaging layers for laser and photodiode integration (information only).
+    "LD_Trench": pf.LayerSpec(
+        layer=(47, 2),
+        description=(
+            "[LD_Trench] Packaging: laser slot for laser integration (etched to the Si "
+            "substrate, plus a 5 um Si etch). Dark-field."
+        ),
+        color="#80000018",
+        pattern=patterns["I3"],
+    ),
+    "LD_BottomContacts": pf.LayerSpec(
+        layer=(43, 2),
+        description=(
+            "[LD_BottomContacts] Packaging: bottom contacts for laser integration within the "
+            "laser slot. Light-field."
+        ),
+        color="#ff00ff18",
+        pattern=patterns["I12"],
+    ),
+    "PD_BBox": pf.LayerSpec(
+        layer=(140, 1),
+        description="[PD_BBox] Photodiode bounding box. Information only.",
+        color="#9580ff18",
+        pattern=patterns["I1"],
+    ),
+    "LD_BBox": pf.LayerSpec(
+        layer=(143, 1),
+        description="[LD_BBox] Laser die bounding box. Information only.",
+        color="#80500018",
+        pattern=patterns["I1"],
+    ),
+    "LD_Waveguide": pf.LayerSpec(
+        layer=(144, 1),
+        description="[LD_Waveguide] Laser waveguide overlay. Information only.",
+        color="#0000ff18",
+        pattern=patterns["I21"],
+    ),
+    "PD_Active": pf.LayerSpec(
+        layer=(147, 1),
+        description="[PD_Active] Photodiode active area. Information only.",
+        color="#ff00ff18",
+        pattern=patterns["I21"],
+    ),
+    "PD_Exclusion": pf.LayerSpec(
+        layer=(150, 1),
+        description="[PD_Exclusion] Photodiode exclusion area. Information only.",
+        color="#80500018",
+        pattern=patterns["I40"],
+    ),
+    "LD_Exclusion": pf.LayerSpec(
+        layer=(151, 1),
+        description="[LD_Exclusion] Laser die exclusion area. Information only.",
+        color="#ff000018",
+        pattern=patterns["I40"],
     ),
 }
 

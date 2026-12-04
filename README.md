@@ -4,6 +4,11 @@
 
 The `cornerstone-forge` package bundles one subpackage per Cornerstone technology. Each subpackage provides a parametric `pf.Technology` definition and a pre-loaded component catalogue that plug directly into PhotonForge's simulation and layout environment.
 
+**Documentation:** <https://david-gerard.github.io/cornerstone-forge/>
+
+> [!NOTE]
+> This link will change when the repository is transferred to its new owner, and must be updated then.
+
 ---
 
 ## Available PDKs

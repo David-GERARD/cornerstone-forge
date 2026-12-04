@@ -38,9 +38,11 @@ jobs:
         run: uv run --no-sync quarto render
         env:
           QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
-          # Solve port modes locally if a page ever needs it, instead of on the Tidy3D cloud.
+          # Solve port modes locally, instead of on the Tidy3D cloud.
           TIDY3D_PLUGINS__PHOTONFORGE__USE_LOCAL_MODE_SOLVER: "true"
           TIDY3D_SIMULATION__USE_LOCAL_SUBPIXEL: "true"
+          # tidy3d-extras checks the Tidy3D licence with this key before solving modes locally.
+          SIMCLOUD_APIKEY: ${{ secrets.SIMCLOUD_APIKEY }}
 
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v3

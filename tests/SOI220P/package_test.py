@@ -1,6 +1,10 @@
 """Tests that package-level metadata matches the declared project configuration."""
 
+import importlib
 import pathlib
+import sys
+
+import pytest
 
 import cornerstone_forge
 
@@ -25,3 +29,15 @@ def _pyproject_version() -> str:
 def test_package_version():
     """Test that cornerstone_forge.__version__ matches the version declared in pyproject.toml."""
     assert cornerstone_forge.__version__ == _pyproject_version()
+
+
+# ---------------------------------------------------------------------------
+# Deprecated modules
+# ---------------------------------------------------------------------------
+
+
+def test_si_220nm_passive_is_deprecated():
+    """Test that importing the former SI 220nm passive module warns users to use SOI220P."""
+    sys.modules.pop("cornerstone_forge.si_220nm_passive", None)
+    with pytest.warns(FutureWarning, match=r"Use cornerstone_forge\.SOI220P instead"):
+        importlib.import_module("cornerstone_forge.si_220nm_passive")

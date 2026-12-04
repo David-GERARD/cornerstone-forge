@@ -1,4 +1,4 @@
-"""This module defines the media used in the Si 220nm passive PDK.
+"""This module defines the media used in the SOI220P PDK.
 
 Media:
     - Optical dispersive media for Si and SiO2 use stored fits of the PDK data.

@@ -1,4 +1,4 @@
-"""Mask specs used to construct the layer extrusions in the SI 220nm passive PDK.
+"""Mask specs used to construct the layer extrusions in the SOI220P PDK.
 
 Each ``_masks`` entry combines one or more raw layer masks with boolean operations to
 produce the Boolean region that a given material occupies in 3-D (e.g. the waveguide

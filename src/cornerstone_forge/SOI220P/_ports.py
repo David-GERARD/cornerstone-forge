@@ -1,4 +1,4 @@
-"""Port specs for the SI 220nm passive PDK technology.
+"""Port specs for the SOI220P PDK technology.
 
 Defines optical port specs for strip and rib waveguides at 1310 nm and 1550 nm, plus
 an electrical DC port spec for heater pads.  Target effective-index (neff) values are
@@ -13,7 +13,7 @@ from ._layers import _layer_specs
 
 
 def _ports(thicknesses: dict | None = None) -> dict:
-    """Return the port specs for the SI 220nm passive PDK."""
+    """Return the port specs for the SOI220P PDK."""
     zlimits_heater = (
         thicknesses["tox"] - 1.5,
         thicknesses["tox"] + thicknesses["heater_fil"] + 1.5,

@@ -1,4 +1,4 @@
-"""Layer specs, electrical connections, and process thicknesses for the SI 220nm passive PDK.
+"""Layer specs, electrical connections, and process thicknesses for the SOI220P PDK.
 
 Layer specs (``_layer_specs``):
     Each key is a short alias used throughout the package; the value is a

@@ -1,4 +1,4 @@
-"""O-band (1310 nm) component wrappers for the SI 220nm passive PDK."""
+"""O-band (1310 nm) component wrappers for the SOI220P PDK."""
 
 import photonforge as pf
 
@@ -203,9 +203,9 @@ components["SOI220nm_1310nm_TE_STRIP_Waveguide_Crossing"] = (
 component_names = list(components.keys())
 
 if __name__ == "__main__":
-    from .technology import si_220nm_passive_pdk
+    from .technology import soi220p_pdk
 
-    tech = si_220nm_passive_pdk()
+    tech = soi220p_pdk()
     pf.config.default_technology = tech
 
     for name in component_names:

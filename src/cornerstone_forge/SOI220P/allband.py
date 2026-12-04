@@ -1,4 +1,4 @@
-"""Band-agnostic component wrappers for the SI 220nm passive PDK."""
+"""Band-agnostic component wrappers for the SOI220P PDK."""
 
 import photonforge as pf
 

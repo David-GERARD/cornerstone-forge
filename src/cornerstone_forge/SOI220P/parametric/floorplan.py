@@ -1,4 +1,4 @@
-"""This module defines floorplan components for the SI 220nm passive PDK."""
+"""This module defines floorplan components for the SOI220P PDK."""
 
 import photonforge as pf
 import photonforge.typing as pft
@@ -11,7 +11,7 @@ def floorplan(
     position: pft.Coordinate = (0.0, 0.0),
     tech: pf.Technology | None = None,
 ) -> pf.Component:
-    """Floorplan component for the SI 220nm passive PDK.
+    """Floorplan component for the SOI220P PDK.
 
     Args:
         x_width_mm: Width of the floorplan in the x direction, in millimeters.
@@ -40,7 +40,7 @@ def floorplan_11_47mm_x_4_9mm(
     position: pft.Coordinate = (0.0, 0.0),
     tech: pf.Technology | None = None,
 ) -> pf.Component:
-    """11.47mm x 4.9mm floorplan component for the SI 220nm passive PDK.
+    """11.47mm x 4.9mm floorplan component for the SOI220P PDK.
 
     Args:
         position: Position of the bottom-left corner of the floorplan, in microns.
@@ -57,7 +57,7 @@ def floorplan_5_5mm_x_4_9mm(
     position: pft.Coordinate = (0.0, 0.0),
     tech: pf.Technology | None = None,
 ) -> pf.Component:
-    """5.5mm x 4.9mm floorplan component for the SI 220nm passive PDK.
+    """5.5mm x 4.9mm floorplan component for the SOI220P PDK.
 
     Args:
         position: Position of the bottom-left corner of the floorplan, in microns.

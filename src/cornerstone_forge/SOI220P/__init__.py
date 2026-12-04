@@ -1,4 +1,4 @@
-"""This module contains the implementation of Cornerstone's SI 220nm passive PDK."""
+"""This module contains the implementation of Cornerstone's SOI220P (SOI 220 nm passive) PDK."""
 
 from .component import (
     allband_component_names,  # List of component names that are band-agnostic.
@@ -11,7 +11,7 @@ from .component import (
     oband_component_names,  # List of component names specific to the O-band (1310 nm).
     oband_components,  # Dictionary of O-band component factory functions.
 )
-from .technology import si_220nm_passive_pdk, technology_version
+from .technology import soi220p_pdk, technology_version
 
 __version__ = technology_version
 __all__ = [
@@ -24,7 +24,7 @@ __all__ = [
     "components",
     "oband_component_names",
     "oband_components",
-    "si_220nm_passive_pdk",
+    "soi220p_pdk",
 ]
 
 
@@ -33,7 +33,7 @@ def plot_cross_section(technology=None):
     import photonforge as pf  # noqa: PLC0415
 
     if technology is None:
-        technology = si_220nm_passive_pdk()
+        technology = soi220p_pdk()
 
     c = pf.Component("test_component", technology=technology)
 

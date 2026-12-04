@@ -1,6 +1,6 @@
-"""Parametric technology definition for Cornerstone's SI 220nm passive PDK.
+"""Parametric technology definition for Cornerstone's SOI220P (SOI 220 nm passive) PDK.
 
-Exposes ``si_220nm_passive_pdk``, a ``@pf.parametric_technology`` factory that assembles
+Exposes ``soi220p_pdk``, a ``@pf.parametric_technology`` factory that assembles
 layers, extrusion specs (waveguide, rib slab, DUV gratings, heater filaments, and
 contact pads), port specs, and background medium into a ``pf.Technology`` object.
 
@@ -27,7 +27,7 @@ technology_version = "0.2.11"
 
 
 @pf.parametric_technology
-def si_220nm_passive_pdk(
+def soi220p_pdk(
     box_thickness: pft.PositiveDimension = _thicknesses["box"],
     waveguide_thickness: pft.PositiveDimension = _thicknesses["strip"],
     rib_slab_thickness: pft.PositiveDimension = _thicknesses["rib_slab"],
@@ -45,7 +45,7 @@ def si_220nm_passive_pdk(
     air: _MediumType = _media["air"],
     include_substrate: bool = False,
 ) -> pf.Technology:
-    """Defines the parametric technology for Cornerstone's Si 220nm passive PDK.
+    """Defines the parametric technology for Cornerstone's SOI220P (SOI 220 nm passive) PDK.
 
     Args:
         box_thickness: Thickness of the BOX layer in um.
@@ -303,7 +303,7 @@ def si_220nm_passive_pdk(
     ]
 
     technology = pf.Technology(
-        name="cornerstone-si_220nm_passive-forge",
+        name="cornerstone-SOI220P-forge",
         version=technology_version,
         layers=layers,
         extrusion_specs=extrusion_specs,
@@ -317,7 +317,7 @@ def si_220nm_passive_pdk(
 if __name__ == "__main__":
     import matplotlib.pyplot as plt
 
-    tech = si_220nm_passive_pdk(include_substrate=False)
+    tech = soi220p_pdk(include_substrate=False)
     pf.config.default_technology = tech
     from photonforge.live_viewer import LiveViewer
 

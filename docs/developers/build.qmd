@@ -50,12 +50,16 @@ uv run pre-commit run --all-files
 
 ## Building the documentation
 
+The website is a [Quarto](https://quarto.org/) project configured in `_quarto.yml`. Rendering
+executes the Python cells of the documentation pages (e.g. the PDK reference), so it needs the
+`notebooks` dependency group and the Quarto CLI.
+
 ```bash
 # Live preview with hot-reload
-uv run --group docs mkdocs serve
+uv run --group notebooks quarto preview
 
-# Build static site to build/
-uv run --group docs mkdocs build
+# Build the static site to build/
+uv run --group notebooks quarto render
 ```
 
 The built site is written to `build/`. This directory is git-ignored.
@@ -66,10 +70,10 @@ The built site is written to `build/`. This directory is git-ignored.
 
 | Task | Command |
 |------|---------|
-| Install all deps (dev + docs) | `uv sync --group dev --group docs` |
+| Install all deps (dev + notebooks) | `uv sync --group dev --group notebooks` |
 | Add a runtime dep | `uv add <pkg>` |
 | Add a dev dep | `uv add --group dev <pkg>` |
-| Add a docs dep | `uv add --group docs <pkg>` |
+| Add a notebooks or docs dep | `uv add --group notebooks <pkg>` |
 | Build the wheel and sdist | `uv build` |
 | Remove a dep | `uv remove <pkg>` |
 | Update all deps | `uv lock --upgrade` |
@@ -104,4 +108,4 @@ Each PDK is a subpackage of `cornerstone_forge`; no packaging changes are needed
    `notebooks/<technology>/`, and any development-only scripts or source data (not shipped in
    the wheel) under `tools/<technology>/`.
 
-4. Add a documentation page at `docs/pdks/<technology>.md` and register it in `mkdocs.yml`.
+4. Add a documentation page at `docs/pdks/<technology>.qmd` and add it to the PDKs menu in `_quarto.yml`.

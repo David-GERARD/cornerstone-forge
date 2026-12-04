@@ -20,10 +20,6 @@ dev = [
     "ruff>=0.15.12",
     "tomli>=2.0.1; python_version < '3.11'",
 ]
-docs = [
-    "mkdocs>=1.6.1",
-    "mkdocs-material>=9.5.0",
-]
 notebooks = [
     "ipykernel>=7.3.0",
     "ipywidgets>=8.1.9",
